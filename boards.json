@@ -1,7 +1,14 @@
 [
   {
     "board": "waveshare-s3-zero-depg0420-v1",
-    "name": "Waveshare ESP32-S3-Zero + DEPG0420 4.2\" e-paper (v1 wiring)",
+    "name": "Waveshare ESP32-S3-Zero + DEPG0420 4.2\" e-paper (v1 wiring, no home-network tunnel)",
+    "usb": ["303a:1001"]
+  },
+  {
+    "board": "waveshare-s3-zero-depg0420-v1-tunnel",
+    "sdk_board": "waveshare-s3-zero-depg0420-v1",
+    "fragment": "config/tunnel-on.cfg",
+    "name": "Waveshare ESP32-S3-Zero + DEPG0420 4.2\" e-paper (v1 wiring, with home-network tunnel)",
     "usb": ["303a:1001"]
   }
 ]

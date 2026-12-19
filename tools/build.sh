@@ -7,6 +7,10 @@
 #
 # The images carry no SDK token: the page sends the user's own after
 # installing.
+#
+# A boards.json entry builds the SDK board "sdk_board" (default: its "board")
+# with the sdkconfig lines in "fragment" added last, so two entries can be the
+# same board built two ways; each fragment line must end up in the build.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SDK="$ROOT/sdk"
@@ -18,15 +22,25 @@ rm -rf "$SITE"
 mkdir -p "$SITE/firmware" "$ROOT/dist"
 
 python3 -c 'import json, sys
-for b in json.load(open(sys.argv[1])): print(b["board"], b["name"], sep="\t")' "$ROOT/boards.json" |
-while IFS=$'\t' read -r board name; do
-    # No SDK token in a published image, whatever this machine has.
-    (cd "$SDK/esp32" && rm -rf "build-$board" &&
-        MUSE_SDK_TOKEN_FRAGMENT= tools/board.sh "$board" build)
-    build="$SDK/esp32/build-$board"
+for b in json.load(open(sys.argv[1])):
+    print(b["board"], b.get("sdk_board", b["board"]), b.get("fragment", ""), b["name"], sep="|")' "$ROOT/boards.json" |
+# "|", not a tab: read would merge the tabs around an empty field.
+while IFS='|' read -r board sdk_board fragment name; do
+    # The fragment rides in the token's slot, which board.sh adds last. It
+    # holds no token, so no SDK token gets into a published image.
+    frag=""
+    [ -n "$fragment" ] && frag="$ROOT/$fragment"
+    (cd "$SDK/esp32" && rm -rf "build-$sdk_board" &&
+        MUSE_SDK_TOKEN_FRAGMENT="$frag" tools/board.sh "$sdk_board" build)
+    build="$SDK/esp32/build-$sdk_board"
     if grep -q '^CONFIG_GADGET_SDK_TOKEN="[^"]' "$build/sdkconfig"; then
         echo "error: $board was built with an SDK token" >&2
         exit 1
+    fi
+    if [ -n "$frag" ]; then
+        grep -v '^#' "$frag" | grep -v '^$' | while read -r want; do
+            grep -qxF "$want" "$build/sdkconfig" || { echo "error: $board: $want didn't take" >&2; exit 1; }
+        done
     fi
     python3 "$SDK/web-flasher/make_manifest.py" "$build" "$SITE/firmware/$board" "Muse Gadget ($name)"
     # The same images for esptool, with the offsets to flash them at.
