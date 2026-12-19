@@ -10,6 +10,7 @@ shipping a half-edited page.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -74,6 +75,12 @@ def main():
     head = (PAGE / "head.html").read_text(encoding="utf-8")
     before = (PAGE / "before.html").read_text(encoding="utf-8")
     after = (PAGE / "after.html").read_text(encoding="utf-8")
+    # The flasher's scripts find their elements by id: a fragment reusing one
+    # (as id="install" once did) would take its place without any error.
+    ids = lambda html: set(re.findall(r'\bid="([^"]+)"', html))
+    clash = ids(before + after) & ids((site / "index.html").read_text(encoding="utf-8"))
+    if clash:
+        sys.exit(f"page fragments reuse the flasher's ids: {sorted(clash)}")
     # The flasher's footer links the commit the firmware was built from: the fork's.
     edit(index, 'href="https://github.com/meta/muse-gadget-sdk"', f'href="{sdk_url}"')
     edit(index, "<title>Muse Gadget Web Flasher</title>", f"<title>{TITLE_EN}</title>")
