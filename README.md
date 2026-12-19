@@ -34,9 +34,11 @@
 1. 到 [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens)（Account > SDK tokens）取得你的 SDK token。
 2. 用桌機的 Chrome 或 Edge 打開[安裝網頁](https://parkghost.github.io/muse-epaper-gadget/)，以 USB 接上板子。
    找不到裝置時，按住 **BOOT** 再插上 USB。
-3. 填入 SDK token，按 **Connect & install**。安裝完成後網頁會把 token 寫進裝置，裝置會重新開機。
-4. 打開 Muse app 新增裝置，選擇 `MuseGadget-Disp-XXXXXX`。畫面出現確認提示時按一下 **BOOT** 完成配對，再設定 Wi-Fi。
-5. 完成後就可以請 Muse 傳圖片到電子紙上。
+3. 填入 SDK token，按 **連接並安裝**。安裝完成後網頁會把 token 寫進裝置，裝置會重新開機。
+4. 板子保持接在電腦上，在網頁「連上 Muse」區塊按 **連接裝置**。
+5. 打開 Muse app 新增裝置，選擇 `MuseGadget-Disp-XXXXXX`。電子紙顯示 `Confirm on the web page` 後，在網頁按 **確認配對**，再到 app 設定 Wi-Fi。
+   BOOT 鍵裝進外殼後就按不到，所以韌體開啟了 `CONFIG_HOMEHUB_PAIR_CONFIRM_USB`，改由 USB 送出確認；拆開外殼按 BOOT 也可以確認。
+6. 完成後就可以請 Muse 傳圖片到電子紙上。
 
 公開的燒錄檔不含任何 SDK token，token 只會經 USB 寫進你自己的裝置，並保存在裝置的 NVS 裡。
 
@@ -48,14 +50,14 @@
 python -m esptool --chip esp32s3 -b 460800 write-flash @flash_args
 ```
 
-手動燒錄後，token 要另外寫入：用安裝網頁的 **Already installed? Send your token** 即可。
+手動燒錄後，token 要另外寫入：用安裝網頁的 **已經安裝過？送出 token 或檢查版本** 即可。
 
 ## 使用說明
 
 - **畫面**：橫向 400×300，顯示 agent 名稱、狀態動畫和目前的連線狀態。
 - **圖片**：Muse 傳來的圖片會被抖動成黑、白、紅三色；照片會有顆粒感，文字和純色圖案最清楚。
 - **刷新**：完整刷新約 13 秒，狀態更新的快速刷新約 5 秒。刷新時畫面會閃爍，這是正常現象。
-- **按鍵**：BOOT 用來確認配對。
+- **確認配對**：用安裝網頁經 USB 確認，或按 BOOT。USB 確認的作用和按 BOOT 相同，只在裝置正在等待確認時有效。不使用時建議拔掉 USB 線，避免接著的電腦替你沒發起的配對按下確認。
 - **更新**：4 MB flash 只放得下一個 app，不支援無線更新。要更新時回到安裝網頁重新安裝，配對、Wi-Fi 設定和 token 都會保留。
 
 ## 開發

@@ -38,6 +38,7 @@ done
 
 cp "$SDK"/web-flasher/index.html "$SDK"/web-flasher/*.js "$SITE/"
 cp "$ROOT/boards.json" "$SITE/"
+cp "$ROOT/page/pair-confirm.js" "$SITE/"
 mkdir "$SITE/vendor"
 cp -R "$SDK/web-flasher/vendor/esp-web-tools" "$SITE/vendor/"
 python3 "$ROOT/tools/customize_site.py" "$SITE" "$SDK_URL"

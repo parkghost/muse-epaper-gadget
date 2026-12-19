@@ -9,6 +9,7 @@ once, so a change to the SDK's page fails the build here instead of
 shipping a half-edited page.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -53,9 +54,21 @@ def retitle(i18n):
     i18n.write_text("\n".join(lines), encoding="utf-8")
 
 
+def add_chinese(i18n):
+    """Add page/i18n-zh-Hant.json as a third language and make it the default:
+    a key it lacks falls back to English, as Japanese does."""
+    table = json.loads((PAGE / "i18n-zh-Hant.json").read_text(encoding="utf-8"))
+    entry = '  "zh-Hant": Object.freeze(' + json.dumps(table, ensure_ascii=False, indent=4) + "),\n"
+    edit(i18n, "  ja: Object.freeze({\n", entry + "  ja: Object.freeze({\n")
+    # Chinese, like Japanese, runs sentences together without spaces.
+    edit(i18n, 'join(current === "ja" ? "" : " ")', 'join(current === "ja" || current === "zh-Hant" ? "" : " ")')
+    edit(i18n, '/^ja\\b/i.test(languages[0] ?? "") ? "ja" : "en";', '/^ja\\b/i.test(languages[0] ?? "") ? "ja" : "zh-Hant";')
+
+
 def main():
     site, sdk_url = Path(sys.argv[1]), sys.argv[2]
     retitle(site / "i18n.js")
+    add_chinese(site / "i18n.js")
 
     index = site / "index.html"
     head = (PAGE / "head.html").read_text(encoding="utf-8")
@@ -68,6 +81,12 @@ def main():
     edit(index, "</head>\n", head + "</head>\n")
     edit(index, "<body>\n", "<body>\n" + before)
     edit(index, "  </main>\n", "  </main>\n" + after)
+    edit(index, '<button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>',
+         '<button type="button" data-lang="zh-Hant" lang="zh-Hant" aria-pressed="true">中文</button>\n'
+         '        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>')
+    # Before page.js, so it takes Web Serial's own requestPort, not the installer's wrapper.
+    edit(index, '<script type="module" src="page.js"></script>',
+         '<script type="module" src="pair-confirm.js"></script>\n  <script type="module" src="page.js"></script>')
 
 
 if __name__ == "__main__":
