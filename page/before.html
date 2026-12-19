@@ -9,6 +9,7 @@
         </a>
         <div class="nav-links">
           <a class="opt" href="#features">特色</a>
+          <a class="opt" href="#cases">用法</a>
           <a class="opt" href="#hardware">硬體</a>
           <a class="opt" href="#setup">設定</a>
           <a class="opt" href="#faq">常見問題</a>
@@ -21,8 +22,8 @@
       <div class="wrap hero-inner">
         <div>
           <p class="eyebrow">Muse Gadget · 4.2″ 三色電子紙</p>
-          <h1>讓 Muse 把畫面<br>傳到你桌上的電子紙</h1>
-          <p class="lede-zh">一塊 ESP32-S3-Zero 加上 4.2 吋黑白紅電子紙，就是一台 Muse 小裝置。跟 Muse 說一聲，行程、提醒、圖片就出現在紙上，斷電也不會消失。</p>
+          <h1>讓 Muse 把畫面<br>傳到你的電子紙</h1>
+          <p class="lede-zh">一塊 ESP32-S3-Zero 加上 4.2 吋黑白紅電子紙，就是一台 Muse 小裝置。天氣、股票、新聞、行程，跟 Muse 說一聲就畫到紙上，也能排程每天自動更新，斷電也不會消失。</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="#install-guide">開始安裝
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -33,29 +34,12 @@
 
         <div class="demo" aria-label="使用情境示意">
           <div class="chat">
-            <div class="bubble me">幫我把今天的行程放到電子紙上</div>
-            <div class="bubble muse">好的，已經傳過去了。電子紙大約 15 秒會刷新完成。</div>
+            <div class="bubble me">每天早上 7 點，把今日頭條放到電子紙上</div>
+            <div class="bubble muse">好的，每天 07:00 整理天氣、台股和新聞，畫好就傳過去。</div>
           </div>
           <div class="device">
             <div class="device-bezel">
-              <svg viewBox="0 0 400 300" role="img" aria-label="電子紙顯示今天的行程">
-                <rect width="400" height="300" fill="#F4F3EE"/>
-                <rect width="400" height="64" fill="#C8202A"/>
-                <text x="24" y="42" fill="#F4F3EE" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="26" font-weight="700">今天的行程</text>
-                <text x="376" y="42" fill="#F4F3EE" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="700">12/19 六</text>
-                <g font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" fill="#121214">
-                  <text x="24" y="114" font-family="ui-monospace, Consolas, monospace" font-size="20" font-weight="700">09:30</text>
-                  <text x="112" y="114" font-size="22">晨跑 河濱公園</text>
-                  <line x1="24" y1="136" x2="376" y2="136" stroke="#121214" stroke-width="1.5" stroke-dasharray="3 5"/>
-                  <circle cx="30" cy="173" r="6" fill="#C8202A"/>
-                  <text x="44" y="180" font-family="ui-monospace, Consolas, monospace" font-size="20" font-weight="700" fill="#C8202A">14:00</text>
-                  <text x="122" y="180" font-size="22" fill="#C8202A" font-weight="700">看牙醫</text>
-                  <line x1="24" y1="202" x2="376" y2="202" stroke="#121214" stroke-width="1.5" stroke-dasharray="3 5"/>
-                  <text x="24" y="246" font-family="ui-monospace, Consolas, monospace" font-size="20" font-weight="700">19:00</text>
-                  <text x="112" y="246" font-size="22">家庭晚餐</text>
-                </g>
-                <text x="376" y="284" text-anchor="end" fill="#6E6E78" font-family="ui-monospace, Consolas, monospace" font-size="12">via Muse</text>
-              </svg>
+              <img class="epd-img" src="img/headline.png" width="400" height="300" alt="電子紙顯示今日頭條：冷氣團今晚到，附雪山插圖（示意）">
             </div>
           </div>
         </div>
@@ -65,7 +49,7 @@
     <section class="band alt" id="features">
       <div class="wrap">
         <p class="sec-num">01 · 特色</p>
-        <h2 class="sec">安靜地待在桌上，需要時才換畫面</h2>
+        <h2 class="sec">安安靜靜待著，需要時才換畫面</h2>
         <p class="sec-lede">它是 Muse 的一個小裝置：連上之後，Muse 就能把要給你看的東西畫到紙上。</p>
         <div class="features">
           <div class="feature">
@@ -81,15 +65,58 @@
           <div class="feature">
             <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             <h3>斷電也不消失</h3>
-            <p>電子紙不需要電力維持畫面，不發光、不刺眼，放在桌上或掛在牆上都很安靜。</p>
+            <p>電子紙不需要電力維持畫面，不發光、不刺眼，放在哪裡都很安靜。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="hardware">
+    <section class="band" id="cases">
       <div class="wrap">
-        <p class="sec-num">02 · 硬體</p>
+        <p class="sec-num">02 · 用法</p>
+        <h2 class="sec">跟 Muse 說一聲，紙上就換好</h2>
+        <p class="sec-lede">Muse 會把內容排成 400×300 的畫面傳過來：文字、插圖、照片、背景都能放，漸層和陰影會用黑白紅三色的點混出來。說一次是即時更新，說「每天」「每小時」就會照排程自動更新。</p>
+        <div class="cases">
+          <figure class="case">
+            <img src="img/weather.png" width="400" height="300" loading="lazy" alt="台北週間天氣，紅色太陽和雲的漸層背景（示意）">
+            <figcaption><h3>天氣</h3><p class="say">「每天早上 7 點，把台北這週的天氣畫到電子紙上，背景加點天空」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/stocks.png" width="400" height="300" loading="lazy" alt="自選股收盤，紅色漸層走勢圖（示意）">
+            <figcaption><h3>股票</h3><p class="say">「平日下午 1 點 35 分，把我的自選股收盤畫成一張圖」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/news.png" width="400" height="300" loading="lazy" alt="晚間新聞三則，每則附一張小圖（示意）">
+            <figcaption><h3>新聞</h3><p class="say">「每天晚上 8 點，挑三則新聞做成摘要，每則配一張圖」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/morning.png" width="400" height="300" loading="lazy" alt="早安摘要，左側日出插圖與待辦清單（示意）">
+            <figcaption><h3>早安摘要</h3><p class="say">「每天早上 7 點，把今天的待辦放上去，配一張日出插圖」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/calendar.png" width="400" height="300" loading="lazy" alt="十二月月曆，背景是淡化的浮世繪海浪（示意）">
+            <figcaption><h3>行事曆</h3><p class="say">「把這個月的行事曆畫上去，背景用淡淡的浮世繪」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/countdown.png" width="400" height="300" loading="lazy" alt="跨年倒數 12 天，背景是煙火（示意）">
+            <figcaption><h3>倒數與提醒</h3><p class="say">「每天午夜更新跨年倒數，背景放煙火」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/fuji.png" width="400" height="300" loading="lazy" alt="葛飾北齋《凱風快晴》抖動成三色（示意）">
+            <figcaption><h3>畫作與插畫</h3><p class="say">「畫一張紅色富士山的浮世繪」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/wave.png" width="400" height="300" loading="lazy" alt="葛飾北齋《神奈川沖浪裏》抖動成三色（示意）">
+            <figcaption><h3>照片與畫作</h3><p class="say">「把這張照片放到電子紙上」</p></figcaption>
+          </figure>
+        </div>
+        <p class="credit">畫面皆為示意，由韌體相同的三色抖動方式產生。赤富士、神奈川沖浪裏為葛飾北齋作品，地出照片來自 NASA，皆為公有領域。</p>
+      </div>
+    </section>
+
+    <section class="band alt" id="hardware">
+      <div class="wrap">
+        <p class="sec-num">03 · 硬體</p>
         <h2 class="sec">兩個零件、八條線</h2>
         <p class="sec-lede">以下是 v1 接線。電子紙模組的腳位名稱可能略有不同，對照功能接上即可。</p>
         <div class="hw-grid">
@@ -129,7 +156,7 @@
 
     <section class="install-band" id="install-guide">
       <div class="install-head">
-        <p class="sec-num">03 · 安裝</p>
+        <p class="sec-num">04 · 安裝</p>
         <h2 class="sec">在瀏覽器裡完成安裝</h2>
         <p>用桌機的 Chrome 或 Edge，以 USB 接上板子。先到 <a href="https://gadgets.muse.ai/settings/sdk-tokens">gadgets.muse.ai</a>（Account &gt; SDK tokens）取得你的 SDK token 填進下方，再按 <strong>連接並安裝</strong>。</p>
       </div>
