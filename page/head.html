@@ -1,0 +1,125 @@
+  <meta name="description" content="把 Waveshare ESP32-S3-Zero 接上 4.2 吋黑白紅三色電子紙，變成 Muse Gadget：顯示狀態，也能顯示 Muse 傳來的圖片。用瀏覽器直接安裝。">
+  <style>
+    /* A soft, rounded look in the spirit of the Muse app, over the web
+       flasher's own variables. Light only. */
+    :root, :root:not(.x) {
+      color-scheme: light;
+      --bg: #F7F7F9; --card: #FFFFFF; --text: #121214; --muted: #6E6E78; --line: #E7E7EC;
+      --accent: #121214; --accent-text: #FFFFFF; --ok: #1F8A4C; --error: #D23B3B;
+      --warn-bg: #FFF7E8; --warn-line: #F0B54A;
+      --bubble: #ECECEF; --bubble-me: #BFDDFB; --violet: #8C6ED4; --violet-soft: #F2EFFF;
+      --epd-red: #C8202A;
+      --radius: 28px;
+      --shadow: 0 1px 2px rgb(18 18 20 / 0.06), 0 8px 24px -12px rgb(18 18 20 / 0.18);
+      --font-body: "Google Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    body { padding: 0; font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; background: var(--bg); }
+    a { color: var(--text); text-underline-offset: 3px; text-decoration-color: rgb(18 18 20 / 0.3); }
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 8px; }
+    section { scroll-margin-top: 80px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* Floating pill navigation. */
+    .topnav { position: sticky; top: 12px; z-index: 20; padding: 0 16px; }
+    .nav-inner {
+      max-width: 980px; margin: 12px auto 0; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 10px 0 22px;
+      background: rgb(255 255 255 / 0.85); backdrop-filter: blur(12px); border-radius: 999px; box-shadow: var(--shadow);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-mark { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--violet-soft); }
+    .nav-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+    .nav-links a { font-size: 14.5px; color: var(--muted); text-decoration: none; white-space: nowrap; padding: 8px 14px; border-radius: 999px; }
+    .nav-links a:hover { color: var(--text); background: var(--bg); }
+    .nav-links a.cta { background: var(--text); color: #fff; font-weight: 600; }
+
+    .hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding-block: 72px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--violet); background: var(--violet-soft); border-radius: 999px; padding: 4px 14px; margin: 0 0 18px; }
+    .hero h1 { font-weight: 700; font-size: clamp(34px, 5.6vw, 54px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.01em; }
+    .hero .lede-zh { margin: 0 0 30px; max-width: 25em; color: var(--muted); font-size: 18px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; line-height: 1; padding: 16px 26px; border-radius: 999px; text-decoration: none; }
+    .btn-primary { background: var(--text); color: #fff; }
+    .btn-primary:hover { background: #000; }
+    .btn-ghost { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+
+    /* The chat and the e-paper it ends on. */
+    .demo { display: grid; gap: 14px; }
+    .chat { display: grid; gap: 10px; }
+    .bubble { max-width: 82%; padding: 14px 20px; border-radius: 26px; font-size: 16px; line-height: 1.5; }
+    .bubble.me { justify-self: end; background: var(--bubble-me); border-bottom-right-radius: 8px; }
+    .bubble.muse { justify-self: start; background: var(--bubble); border-bottom-left-radius: 8px; }
+    .device { justify-self: center; background: var(--card); border-radius: 30px; padding: 16px; box-shadow: var(--shadow); }
+    .device-bezel { background: #EDEDF0; border-radius: 14px; padding: 10px; }
+    .device svg { display: block; width: 330px; max-width: 100%; height: auto; border-radius: 4px; }
+
+    .band { padding: 72px 0; }
+    .band.alt { background: var(--card); border-radius: 48px; margin: 0 12px; }
+    .sec-num { display: inline-block; font-size: 13px; font-weight: 600; color: var(--violet); background: var(--violet-soft); border-radius: 999px; padding: 3px 12px; margin: 0 0 12px; }
+    .band h2.sec, .install-head h2.sec { font-weight: 700; font-size: 32px; letter-spacing: -0.01em; margin: 0 0 10px; }
+    .band .sec-lede { color: var(--muted); margin: 0 0 36px; max-width: 34em; font-size: 17px; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { background: var(--bg); border-radius: var(--radius); padding: 26px; }
+    .feature h3 { font-size: 18px; margin: 16px 0 6px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .ficon { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: var(--shadow); color: var(--text); }
+
+    .hw-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; align-items: start; }
+    .part { background: var(--card); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .part h3 { font-size: 17px; margin: 0 0 4px; }
+    .part p { margin: 0; color: var(--muted); font-size: 15px; }
+    .wiring-card { background: var(--card); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow); }
+    .wiring-card h3 { font-size: 17px; margin: 0 0 12px; }
+    .wiring { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .wiring th, .wiring td { padding: 10px 4px; text-align: left; border-bottom: 1px solid var(--line); }
+    .wiring tr:last-child td { border-bottom: 0; }
+    .wiring th { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .pin { font-family: var(--font-mono); font-size: 13.5px; background: var(--bg); border-radius: 999px; padding: 3px 12px; }
+    .pin.gpio { background: var(--violet-soft); color: #5B3FB0; }
+
+    /* The flasher itself. */
+    .install-band { padding: 72px 0 32px; }
+    .install-head { max-width: 40rem; margin: 0 auto 28px; padding: 0 1rem; text-align: center; }
+    .install-head p { color: var(--muted); margin: 0; font-size: 17px; }
+    main { max-width: 40rem; padding: 0 1rem 1rem; }
+    .page-head { justify-content: flex-end; margin-bottom: 0.75rem; }
+    .page-head h1 { display: none; }
+    main > .lede, main > footer { display: none; }
+    .card { border: 0; border-radius: var(--radius); padding: 1.5rem 1.75rem; box-shadow: var(--shadow); }
+    .step.active { box-shadow: 0 0 0 2px var(--violet), var(--shadow); }
+    .active .badge { background: var(--violet); }
+    .badge { background: var(--bg); }
+    .button { border-radius: 999px; padding: 0.75rem 1.5rem; }
+    .button.secondary { background: var(--bg); }
+    input[type="password"], select { border-radius: 14px; background: var(--bg); border-color: transparent; padding: 0.75rem 1rem; }
+    .lang { border: 0; border-radius: 999px; box-shadow: var(--shadow); }
+    .lang button[aria-pressed="true"] { background: var(--text); }
+    .warning { border-left: 0; border-radius: 16px; padding: 0.75rem 1rem; }
+
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .steps li { counter-increment: s; position: relative; background: var(--bg); border-radius: var(--radius); padding: 22px 26px 22px 80px; }
+    .steps li::before {
+      content: counter(s); position: absolute; left: 26px; top: 22px; width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--text); color: #fff; font-weight: 700; font-size: 15px;
+    }
+    .steps h3 { font-size: 17px; margin: 4px 0 4px; }
+    .steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    kbd { font-family: var(--font-mono); font-size: 13px; border-radius: 8px; padding: 2px 8px; background: var(--card); color: var(--text); box-shadow: inset 0 -2px 0 var(--line), 0 0 0 1px var(--line); }
+
+    .faq details { background: var(--card); border-radius: 22px; padding: 18px 24px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .faq summary { cursor: pointer; font-weight: 600; }
+    .faq details[open] summary { margin-bottom: 8px; }
+    .faq p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+    .site-foot { padding: 40px 0 56px; color: var(--muted); font-size: 14px; text-align: center; }
+    .site-foot p { margin: 4px 0; }
+
+    @media (max-width: 800px) {
+      .hero-inner { grid-template-columns: 1fr; padding-block: 48px; }
+      .features, .hw-grid { grid-template-columns: 1fr; }
+      .nav-links a.opt { display: none; }
+      .band.alt { border-radius: 32px; margin: 0 6px; }
+    }
+  </style>

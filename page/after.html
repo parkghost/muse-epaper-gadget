@@ -1,0 +1,49 @@
+  <div lang="zh-Hant">
+    <section class="band alt" id="setup">
+      <div class="wrap">
+        <p class="sec-num">04 · 設定</p>
+        <h2 class="sec">連上 Muse</h2>
+        <p class="sec-lede">安裝完成後，網頁會把 token 寫進裝置，裝置會自動重新開機並開始廣播藍牙。</p>
+        <ol class="steps">
+          <li><h3>在 Muse app 新增裝置</h3><p>打開 Muse app 新增 Gadget，選擇名稱為 <code>MuseGadget-Disp-XXXXXX</code> 的裝置。</p></li>
+          <li><h3>按 <kbd>BOOT</kbd> 確認配對</h3><p>電子紙出現確認提示時，按一下板子上的 BOOT 鍵。電子紙刷新需要幾秒，請等提示出現再按。</p></li>
+          <li><h3>設定 Wi-Fi</h3><p>依照 app 指示選擇 Wi-Fi 並輸入密碼，裝置連上後會顯示 agent 名稱。</p></li>
+          <li><h3>請 Muse 傳圖片過來</h3><p>例如：「把今天的天氣畫到電子紙上」。圖片下載後，電子紙約 13 秒完成刷新。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap faq">
+        <p class="sec-num">05 · 常見問題</p>
+        <h2 class="sec">常見問題</h2>
+        <details>
+          <summary>按下安裝後找不到裝置？</summary>
+          <p>確認用的是能傳資料的 USB 線，並使用桌機的 Chrome 或 Edge。還是找不到時，按住板子上的 BOOT 鍵再插上 USB，進入下載模式後重試。</p>
+        </details>
+        <details>
+          <summary>畫面一直閃、刷新很慢，是壞了嗎？</summary>
+          <p>不是。三色電子紙完整刷新約 13 秒，過程中會黑白紅交替閃爍；狀態更新用的快速刷新約 5 秒。刷新完成後畫面就會穩定。</p>
+        </details>
+        <details>
+          <summary>怎麼更新韌體？</summary>
+          <p>這塊板子只有 4 MB flash，不支援無線更新。回到這個網頁重新安裝即可，配對、Wi-Fi 設定和 token 都會保留。</p>
+        </details>
+        <details>
+          <summary>我的 SDK token 安全嗎？</summary>
+          <p>網頁上的韌體不含任何 token。你填的 token 只會經 USB 寫進你自己的裝置，並保存在裝置裡；除非勾選「Remember this token」，網頁不會保存它。</p>
+        </details>
+        <details>
+          <summary>可以顯示紅色以外的顏色嗎？</summary>
+          <p>面板只有黑、白、紅三種墨水。其他顏色會被抖動成這三色的點，所以照片會帶顆粒感；想要清楚的畫面，請讓 Muse 用黑、白、紅來畫。</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>非官方社群專案，與 Meta 無關。韌體來自開源的 <a href="https://github.com/meta/muse-gadget-sdk">Muse Gadget SDK</a>，加上這塊板子的驅動（<a href="https://github.com/parkghost/muse-gadget-sdk/tree/feat/waveshare-s3-zero-depg0420">parkghost/muse-gadget-sdk</a>）。</p>
+        <p><a href="https://github.com/parkghost/muse-epaper-gadget">GitHub</a> · Apache License 2.0</p>
+      </div>
+    </footer>
+  </div>

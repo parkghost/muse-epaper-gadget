@@ -1,0 +1,7 @@
+[
+  {
+    "board": "waveshare-s3-zero-depg0420-v1",
+    "name": "Waveshare ESP32-S3-Zero + DEPG0420 4.2\" e-paper (v1 wiring)",
+    "usb": ["303a:1001"]
+  }
+]
