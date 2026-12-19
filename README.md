@@ -35,10 +35,12 @@
 2. 用桌機的 Chrome 或 Edge 打開[安裝網頁](https://parkghost.github.io/muse-epaper-gadget/)，以 USB 接上板子。
    找不到裝置時，按住 **BOOT** 再插上 USB。
 3. 填入 SDK token，按 **連接並安裝**。安裝完成後網頁會把 token 寫進裝置，裝置會重新開機。
-4. 板子保持接在電腦上，在網頁「連上 Muse」區塊按 **連接裝置**。
-5. 打開 Muse app 新增裝置，選擇 `MuseGadget-Disp-XXXXXX`。電子紙顯示 `Confirm on the web page` 後，在網頁按 **確認配對**，再到 app 設定 Wi-Fi。
+4. 在 Muse app 的「設定 → 裝置」頁面，打開最下方 **開發人員模式 → 允許社群裝置**（沒開的話找不到這台裝置）。
+   社群裝置未經 Meta 驗證，可以取得你 agent 的完整使用權限。
+5. 板子保持接在電腦上，在網頁「連上 Muse」區塊按 **連接裝置**。
+6. 在 Muse app「設定 → 裝置」按右上角 **+** 新增裝置，選擇 `MuseGadget-Disp-XXXXXX`。電子紙顯示 `Confirm on the web page` 後，在網頁按 **確認配對**，再到 app 設定 Wi-Fi。
    BOOT 鍵裝進外殼後就按不到，所以韌體開啟了 `CONFIG_HOMEHUB_PAIR_CONFIRM_USB`，改由 USB 送出確認；拆開外殼按 BOOT 也可以確認。
-6. 完成後就可以請 Muse 傳圖片到電子紙上。
+7. 完成後就可以請 Muse 傳圖片到電子紙上。
 
 公開的燒錄檔不含任何 SDK token，token 只會經 USB 寫進你自己的裝置，並保存在裝置的 NVS 裡。
 
