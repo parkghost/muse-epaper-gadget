@@ -7,7 +7,7 @@
 
 > 非官方社群版本，與 Meta 無關。韌體來自開源的
 > [Muse Gadget SDK](https://github.com/meta/muse-gadget-sdk)，加上這塊板子的驅動
-> （[parkghost/muse-gadget-sdk](https://github.com/parkghost/muse-gadget-sdk/tree/feat/waveshare-s3-zero-depg0420)）。
+> （[parkghost/muse-gadget-sdk](https://github.com/parkghost/muse-gadget-sdk/tree/brandon/main)）。
 
 ## 硬體
 

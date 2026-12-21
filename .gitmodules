@@ -1,4 +1,4 @@
 [submodule "sdk"]
 	path = sdk
 	url = https://github.com/parkghost/muse-gadget-sdk.git
-	branch = feat/waveshare-s3-zero-depg0420
+	branch = brandon/main
