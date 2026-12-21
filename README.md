@@ -1,22 +1,40 @@
 # Muse e-Paper Gadget
 
-把 Waveshare ESP32-S3-Zero 接上 DKE DEPG0420 4.2 吋黑白紅三色電子紙，變成 Muse Gadget：
-顯示連線狀態，也能讓 Muse 傳圖片過來顯示。
+把電子紙開發板變成 Muse Gadget：顯示連線狀態，也能讓 Muse 傳圖片過來顯示。
 
 **網頁安裝：<https://parkghost.github.io/muse-epaper-gadget/>**
 
 > 非官方社群版本，與 Meta 無關。韌體來自開源的
-> [Muse Gadget SDK](https://github.com/meta/muse-gadget-sdk)，加上這塊板子的驅動
+> [Muse Gadget SDK](https://github.com/meta/muse-gadget-sdk)，加上這些板子的驅動
 > （[parkghost/muse-gadget-sdk](https://github.com/parkghost/muse-gadget-sdk/tree/brandon/main)）。
 
-## 硬體
+## 支援裝置
 
-| 零件 | 說明 |
-|---|---|
-| [Waveshare ESP32-S3-Zero](https://www.waveshare.com/wiki/ESP32-S3-Zero) | ESP32-S3FH4R2：4 MB flash、2 MB PSRAM、原生 USB |
-| DKE DEPG0420 | 4.2 吋 400×300 黑白紅三色電子紙，SSD1683 控制器（與 Good Display GDEY042Z98 相容） |
+| 主板 | 面板 | 解析度（橫向） | PPI | 色彩與抖動 | 刷新時間 | home-network tunnel |
+|---|---|---|---|---|---|---|
+| Waveshare ESP32-S3-Zero | DEPG0420（4.2″） | 400×300 | 119 | 黑、白、紅三色（Floyd-Steinberg） | 完整 ~13 秒／快速 ~5 秒 | 支援（可選） |
+| Nologo ESP32-C3 Super Mini Plus | WFT0290CZ10（2.9″） | 296×128 | 111 | 黑、白雙色（Floyd-Steinberg，不足退回 4×4 Bayer） | 完整 ~5 秒／局部 ~2 秒 | 不支援 |
+| Nologo ESP32-C3 Super Mini Plus | WFT0290CZ10（2.9″） | 296×128 | 111 | 4 階灰階（Floyd-Steinberg，不足退回 4×4 Bayer） | 含快速清白／狀態局部 ~2 秒 | 不支援 |
+| Nologo ESP32-C3 Super Mini Plus | E029A01（2.9″） | 296×128 | 111 | 黑、白雙色（Floyd-Steinberg，不足退回 4×4 Bayer） | 依 LUT 設定 | 不支援 |
 
-### 接線（v1）
+## 硬體與接線
+
+### 4.2″ 黑白紅三色
+
+**主板**
+
+| 主板 | 規格 | 備註 |
+|---|---|---|
+| [Waveshare ESP32-S3-Zero](https://www.waveshare.com/esp32-s3-zero.htm) | ESP32-S3FH4R2：4 MB flash、2 MB PSRAM | — |
+
+**面板**
+
+| 面板 | 規格 | 控制器 | 備註 |
+|---|---|---|---|
+| DKE DEPG0420 | 4.2 吋 400×300 黑白紅三色 | SSD1683 | 相容 GDEY042Z98 |
+
+<details>
+<summary>接線（v1）</summary>
 
 | 電子紙 | ESP32-S3-Zero |
 |---|---|
@@ -29,57 +47,95 @@
 | VCC | 3V3 |
 | GND | GND |
 
+</details>
+
+### 2.9″ 黑白／4 階灰階
+
+**主板**
+
+| 主板 | 規格 | 備註 |
+|---|---|---|
+| [Nologo ESP32-C3 Super Mini Plus](https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html) | ESP32-C3：4 MB flash | 不支援 home-network tunnel |
+
+**面板**
+
+| 面板 | 規格 | 控制器 | 備註 |
+|---|---|---|---|
+| WFT0290CZ10 | 2.9 吋 296×128 黑白／4 階灰階 | UC8151D | 相容 GDEW029T5D |
+| E029A01 | 2.9 吋 296×128 黑白雙色 | SSD1608 | 相容 GDEH029A1 |
+
+<details>
+<summary>接線（v1）</summary>
+
+| 電子紙 | ESP32-C3 Super Mini Plus |
+|---|---|
+| SCK / CLK | GPIO6 |
+| SDA / MOSI / DIN | GPIO7 |
+| CS | GPIO10 |
+| DC | GPIO3 |
+| RES / RST | GPIO4 |
+| BUSY | GPIO20 |
+| VCC | 3V3 |
+| GND | GND |
+
+</details>
+
 ## 安裝
 
 1. 到 [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens)（Account > SDK tokens）取得你的 SDK token。
-2. 用桌機的 Chrome 或 Edge 打開[安裝網頁](https://parkghost.github.io/muse-epaper-gadget/)，以 USB 接上板子。
-   找不到裝置時，按住 **BOOT** 再插上 USB。
-3. 填入 SDK token，按 **連接並安裝**。安裝完成後網頁會把 token 寫進裝置，裝置會重新開機。
-4. 在 Muse app 的「設定 → 裝置」頁面，打開最下方 **開發人員模式 → 允許社群裝置**（沒開的話找不到這台裝置）。
-   社群裝置未經 Meta 驗證，可以取得你 agent 的完整使用權限。
+2. 用桌機的 Chrome 或 Edge 打開[安裝網頁](https://parkghost.github.io/muse-epaper-gadget/)，以 USB 接上板子。找不到裝置時，按住 **BOOT** 再插上 USB。
+3. 填入 SDK token，依序選擇 **主板／接線** 與 **面板**（支援 home-network tunnel 的板子才會出現勾選框），按 **連接並安裝**。完成後網頁會寫入 token 並重開機。
+4. 在 Muse app 的「設定 → 裝置」頁面，打開最下方 **開發人員模式 → 允許社群裝置**（沒開的話找不到這台裝置）。社群裝置未經 Meta 驗證，可以取得你 agent 的完整使用權限。
 5. 板子保持接在電腦上，在網頁「連上 Muse」區塊按 **連接裝置**。
 6. 在 Muse app「設定 → 裝置」按右上角 **+** 新增裝置，選擇 `MuseGadget-Disp-XXXXXX`。電子紙顯示 `Confirm on the web page` 後，在網頁按 **確認配對**，再到 app 設定 Wi-Fi。
-   BOOT 鍵裝進外殼後就按不到，所以韌體開啟了 `CONFIG_HOMEHUB_PAIR_CONFIRM_USB`，改由 USB 送出確認；拆開外殼按 BOOT 也可以確認。
 7. 完成後就可以請 Muse 傳圖片到電子紙上。
 
-公開的燒錄檔不含任何 SDK token，token 只會經 USB 寫進你自己的裝置，並保存在裝置的 NVS 裡。
+公開的燒錄檔不含任何 SDK token，token 只會經 USB 寫進你自己的裝置，並保存在 NVS 裡。
 
-### 用 esptool 手動燒錄
+<details>
+<summary>用 esptool 手動燒錄</summary>
 
 每個 [release](https://github.com/parkghost/muse-epaper-gadget/releases) 都附有燒錄檔 zip。解壓後：
 
 ```sh
+# ESP32-S3-Zero + DEPG0420
 python -m esptool --chip esp32s3 -b 460800 write-flash @flash_args
+
+# ESP32-C3 Super Mini Plus + WFT0290CZ10 / E029A01
+python -m esptool --chip esp32c3 -b 460800 write-flash @flash_args
 ```
 
 手動燒錄後，token 要另外寫入：用安裝網頁的 **已經安裝過？送出 token 或檢查版本** 即可。
 
+</details>
+
 ## 使用說明
 
-- **畫面**：橫向 400×300，顯示 agent 名稱、狀態動畫和目前的連線狀態。
-- **圖片**：Muse 傳來的圖片會被抖動成黑、白、紅三色；照片會有顆粒感，文字和純色圖案最清楚。
-- **刷新**：完整刷新約 13 秒，狀態更新的快速刷新約 5 秒。刷新時畫面會閃爍，這是正常現象。
-- **確認配對**：用安裝網頁經 USB 確認，或按 BOOT。USB 確認的作用和按 BOOT 相同，只在裝置正在等待確認時有效。不使用時建議拔掉 USB 線，避免接著的電腦替你沒發起的配對按下確認。
-- **家庭網路通道**：安裝網頁有兩個版本可選。
-  - **no home-network tunnel**（建議）：Muse 只能傳畫面給它，無法透過它連進你家的區網。
-  - **with home-network tunnel**：Muse 可以透過它存取家裡區網的裝置和網際網路（例如用社群 skill 控制燈、喇叭、電視）。這等於給雲端的 Muse 一條進你家網路的通道，建議把裝置放在訪客網路或隔離的 VLAN，只開放需要控制的裝置。
-- **更新**：4 MB flash 只放得下一個 app，不支援無線更新。要更新時回到安裝網頁重新安裝，配對、Wi-Fi 設定和 token 都會保留。
+- **待機與刷新**：開機後顯示 agent 名稱、狀態動畫與連線狀態；狀態畫面會使用局刷／快刷（連續 10 次後補一次全刷清殘影），Muse 傳來的圖片則一律全刷，刷新時閃爍屬於正常現象。各面板解析度與刷新時間見上方「支援裝置」表格。
+- **確認配對**：BOOT 鍵裝進外殼後不易按到，韌體預設開啟 `CONFIG_HOMEHUB_PAIR_CONFIRM_USB`，改由安裝網頁經 USB 送出確認（拆殼按 BOOT 也可）。USB 確認只在等待確認時有效；平時建議拔掉 USB 線。
+- **更換 Wi-Fi／重置**：接上 USB 到安裝網頁的「維護」區塊按 **重置配對／Wi-Fi**（或對序列埠送 `>setup.reset`）。會清除配對與 Wi-Fi 設定，並**保留 SDK token**；重開機後回到藍牙廣播即可重新配對。
+- **家庭網路通道（home-network tunnel）**：預設關閉（Muse 只能傳畫面，碰不到你家的區網）。支援的板子（S3-Zero）在安裝網頁可勾選開啟，讓 Muse 透過這台裝置存取區網與網際網路；建議放在訪客網路或隔離的 VLAN。
+- **更新**：4 MB flash 只放得下一個 app，不支援無線更新。回到安裝網頁重新安裝即可，配對、Wi-Fi 設定和 token 都會保留。
 
 ## 開發
 
-韌體原始碼在 `sdk/` submodule（ESP-IDF v6.0.3）。`tools/build.sh` 會建置 `boards.json` 列出的板子，
-再用 SDK 內附的 web flasher 組出 `site/`。
+韌體原始碼在 `sdk/` submodule（ESP-IDF v6.0.3）。`tools/build.sh` 會建置 `boards.json` 列出的板子，再用 SDK 內附的 web flasher 組出 `site/`：
 
 ```sh
 git clone --recurse-submodules https://github.com/parkghost/muse-epaper-gadget.git
 cd muse-epaper-gadget
+
+# 建置全部板子並組出 site/
 docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/project -w /project espressif/idf:v6.0.3 \
   bash -c 'git config --global --add safe.directory "*"; . $IDF_PATH/export.sh >/dev/null; tools/build.sh'
+
+# 只建置單一板子
+docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/project -w /project espressif/idf:v6.0.3 \
+  bash -c 'git config --global --add safe.directory "*"; . $IDF_PATH/export.sh >/dev/null; tools/build.sh --board nologo-c3-super-mini-plus-gdew029t5d'
 ```
 
-推送到 `main` 時，GitHub Actions 會建置並部署網頁；發佈 release 時，還會把燒錄檔 zip 附加到該 release。
+推送到 `main` 時，GitHub Actions 會以 matrix 並行建置 `boards.json` 的所有板子，並由輕量 job 組出並部署網頁；發佈 release 時會把燒錄檔 zip 附加到該 release。
 
 ## 授權
 
-Apache License 2.0。網頁燒錄程式來自 Muse Gadget SDK 的 `web-flasher/`，其中的 ESP Web Tools 及 esptool flasher stub
-沿用各自的授權（見網站 `vendor/esp-web-tools/`）。
+Apache License 2.0。網頁燒錄程式來自 Muse Gadget SDK 的 `web-flasher/`，其中的 ESP Web Tools 及 esptool flasher stub 沿用各自的授權（見網站 `vendor/esp-web-tools/`）。

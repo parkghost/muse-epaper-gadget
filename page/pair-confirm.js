@@ -30,8 +30,15 @@ const $ = (id) => document.getElementById(id);
 
 function show(text, kind = "") {
   const el = $("pair-status");
-  el.textContent = text;
-  el.className = `pair-status ${kind}`.trim();
+  if (el) {
+    el.textContent = text;
+    el.className = `pair-status ${kind}`.trim();
+  }
+  const resetEl = $("reset-status");
+  if (resetEl) {
+    resetEl.textContent = text;
+    resetEl.className = `pair-status ${kind}`.trim();
+  }
 }
 
 function render() {
@@ -39,6 +46,12 @@ function render() {
   $("pair-connect").hidden = connected;
   $("pair-disconnect").hidden = !connected;
   $("pair-confirm").disabled = !(connected && pending && promptShown);
+  const resetConnect = $("reset-connect");
+  const resetDisconnect = $("reset-disconnect");
+  const resetBtn = $("pair-reset");
+  if (resetConnect) resetConnect.hidden = connected;
+  if (resetDisconnect) resetDisconnect.hidden = !connected;
+  if (resetBtn) resetBtn.disabled = !connected;
   $("pair-card").classList.toggle("waiting", connected && pending);
 }
 
@@ -75,6 +88,12 @@ function onLine(line) {
       pending = false;
       show("目前沒有等待確認的配對。請在 Muse app 開始配對。", "error");
     }
+    render();
+  } else if (line.startsWith("@setup.reset ")) {
+    clearTimeout(answerTimer);
+    pending = false;
+    promptShown = false;
+    show("已送出重置，裝置正在清除配對與 Wi-Fi（會保留 SDK token）並重新開機…", "ok");
     render();
   } else if (/setup stage: confirm -> (?!confirmed)/.test(line)) {
     // The phone gave up or the prompt was dismissed.
@@ -166,11 +185,35 @@ async function confirm() {
   }, ANSWER_TIMEOUT_MS);
 }
 
+async function resetSetup() {
+  if (!writer) return;
+  if (!window.confirm("確定要重置配對與 Wi-Fi 設定嗎？（會保留 SDK token，重置後需重新用 Muse app 配對）")) {
+    return;
+  }
+  const resetBtn = $("pair-reset");
+  if (resetBtn) resetBtn.disabled = true;
+  try {
+    await writer.write(new TextEncoder().encode(">setup.reset\n"));
+  } catch (e) {
+    show(`無法送出重置（${e?.message ?? e}）。`, "error");
+    render();
+    return;
+  }
+  show("已送出重置指令，等待裝置回應…");
+  answerTimer = setTimeout(() => {
+    show("裝置沒有回應。請確認它執行的是新版韌體。", "error");
+    render();
+  }, ANSWER_TIMEOUT_MS);
+}
+
 function init() {
   if (!$("pair-card")) return;
   $("pair-connect").addEventListener("click", connect);
   $("pair-disconnect").addEventListener("click", () => disconnect());
   $("pair-confirm").addEventListener("click", confirm);
+  $("reset-connect")?.addEventListener("click", connect);
+  $("reset-disconnect")?.addEventListener("click", () => disconnect());
+  $("pair-reset")?.addEventListener("click", resetSetup);
   if (!serial) show("你的瀏覽器不支援 Web Serial，請使用桌機的 Chrome 或 Edge。", "error");
   serial?.addEventListener("disconnect", (e) => {
     if (e.target === port) disconnect("裝置已被拔除。");

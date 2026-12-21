@@ -16,25 +16,71 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build firmware and page
+  list-boards:
+    name: List boards
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    container: espressif/idf:v6.0.3
+    outputs:
+      boards: ${{ steps.boards.outputs.boards }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: boards
+        run: |
+          echo "boards=$(python3 -c 'import json; print(json.dumps([b["board"] for b in json.load(open("boards.json"))]))')" >> "$GITHUB_OUTPUT"
+
+  build-board:
+    name: Build ${{ matrix.board }}
+    needs: list-boards
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: espressif/idf:v6.0.3
+    strategy:
+      fail-fast: false
+      matrix:
+        board: ${{ fromJson(needs.list-boards.outputs.boards) }}
+    steps:
+      - uses: actions/checkout@v7
         with:
           submodules: true
           persist-credentials: false
 
       # The images carry no SDK token (tools/build.sh checks): the page sends
       # each user's own after installing.
-      - name: Build
+      - name: Build ${{ matrix.board }}
         shell: bash
         run: |
           git config --global --add safe.directory '*'
           . "$IDF_PATH/export.sh" > /dev/null
-          tools/build.sh "$GITHUB_SHA"
+          tools/build.sh --board "${{ matrix.board }}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: board-${{ matrix.board }}
+          path: |
+            site/firmware/${{ matrix.board }}/
+            dist/${{ matrix.board }}.zip
+          retention-days: 7
+
+  assemble:
+    name: Assemble page and firmware
+    needs: build-board
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: board-*
+          path: .
+          merge-multiple: true
+
+      - name: Assemble site
+        run: tools/build.sh --assemble "$GITHUB_SHA"
 
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -48,7 +94,7 @@ jobs:
 
   deploy:
     name: Deploy page
-    needs: build
+    needs: assemble
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'release')
     runs-on: ubuntu-latest
     permissions:
@@ -63,7 +109,7 @@ jobs:
 
   release-assets:
     name: Attach firmware to the release
-    needs: build
+    needs: assemble
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
     permissions:

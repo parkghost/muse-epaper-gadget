@@ -1,6 +1,6 @@
 {
  "page.title": "Muse e-Paper Gadget · 電子紙 Muse 小裝置",
- "page.lede": "用桌機的 Chrome 或 Edge，把開源的 Muse Gadget 韌體安裝到接上 DEPG0420 4.2 吋三色電子紙（v1 接線）的 Waveshare ESP32-S3-Zero。非官方社群版本，與 Meta 無關。",
+ "page.lede": "用桌機的 Chrome 或 Edge，把開源的 Muse Gadget 韌體安裝到 Waveshare ESP32-S3-Zero（DEPG0420 4.2 吋三色電子紙）或 Nologo ESP32-C3 Super Mini Plus（WFT0290CZ10 / E029A01 2.9 吋電子紙）。非官方社群版本，與 Meta 無關。",
  "page.noscript": "安裝網頁需要 JavaScript。請開啟 JavaScript，並使用桌機的 Chrome 或 Edge。",
  "lang.label": "語言",
  "token.heading": "SDK token",

@@ -21,9 +21,9 @@
     <header class="hero" id="top">
       <div class="wrap hero-inner">
         <div>
-          <p class="eyebrow">Muse Gadget · 4.2″ 三色電子紙</p>
+          <p class="eyebrow">Muse Gadget · 4.2″ 三色 / 2.9″ 黑白電子紙</p>
           <h1>讓 Muse 把畫面<br>傳到你的電子紙</h1>
-          <p class="lede-zh">一塊 ESP32-S3-Zero 加上 4.2 吋黑白紅電子紙，就是一台 Muse 小裝置。天氣、股票、新聞、行程，跟 Muse 說一聲就畫到紙上，也能排程每天自動更新，斷電也不會消失。</p>
+          <p class="lede-zh">支援 4.2 吋黑白紅三色與 2.9 吋黑白／4 階灰階電子紙。天氣、股票、新聞、行程、時鐘，跟 Muse 說一聲就畫到紙上，也能排程每天自動更新，斷電也不會消失。</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="#install-guide">開始安裝
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -59,8 +59,8 @@
           </div>
           <div class="feature">
             <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5" fill="#121214"/><circle cx="15.5" cy="12" r="5" fill="#C8202A" fill-opacity=".9"/></svg></span>
-            <h3>黑、白、紅三色</h3>
-            <p>400×300 三色墨水。照片會自動抖動成三色，文字、圖表和插畫最清楚。</p>
+            <h3>三色與黑白電子紙</h3>
+            <p>支援 4.2″ 400×300 黑白紅三色與 2.9″ 296×128 黑白雙色。照片會自動抖動，文字、圖表和插畫最清楚。</p>
           </div>
           <div class="feature">
             <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,7 +75,12 @@
       <div class="wrap">
         <p class="sec-num">02 · 用法</p>
         <h2 class="sec">跟 Muse 說一聲，紙上就換好</h2>
-        <p class="sec-lede">Muse 會把內容排成 400×300 的畫面傳過來：文字、插圖、照片、背景都能放，漸層和陰影會用黑白紅三色的點混出來。說一次是即時更新，說「每天」「每小時」就會照排程自動更新。</p>
+        <p class="sec-lede">Muse 會依面板解析度排版：4.2″ 三色（400×300）適合新聞、股票與插畫；2.9″ 黑白（296×128）適合放在桌面的時鐘、天氣、待辦與環境數據。說一次是即時更新，說「每天」「每小時」就會照排程自動更新。</p>
+        <div class="device-tabs" role="tablist" aria-label="選擇電子紙裝置" data-device-tabs>
+          <button type="button" class="device-tab" role="tab" id="cases-tab-42" data-device-tab="epd42" aria-controls="cases-panel-42" aria-selected="true">4.2″ 黑白紅三色</button>
+          <button type="button" class="device-tab" role="tab" id="cases-tab-29" data-device-tab="epd29" aria-controls="cases-panel-29" aria-selected="false" tabindex="-1">2.9″ 黑白雙色</button>
+        </div>
+        <div class="device-panel" role="tabpanel" id="cases-panel-42" data-device-panel="epd42" aria-labelledby="cases-tab-42">
         <div class="cases">
           <figure class="case">
             <img src="img/weather.png" width="400" height="300" loading="lazy" alt="台北週間天氣，紅色太陽和雲的漸層背景（示意）">
@@ -110,24 +115,50 @@
             <figcaption><h3>照片與畫作</h3><p class="say">「把這張照片放到電子紙上」</p></figcaption>
           </figure>
         </div>
-        <p class="credit">畫面皆為示意，由韌體相同的三色抖動方式產生。赤富士、神奈川沖浪裏為葛飾北齋作品，地出照片來自 NASA，皆為公有領域。</p>
+        </div>
+        <div class="device-panel" role="tabpanel" id="cases-panel-29" data-device-panel="epd29" aria-labelledby="cases-tab-29" hidden>
+        <div class="cases">
+          <figure class="case">
+            <img src="img/epd29-clock.png" width="296" height="128" loading="lazy" alt="2.9 吋黑白電子紙桌面時鐘與下一場行程（示意）">
+            <figcaption><h3>桌面時鐘與行程</h3><p class="say">「顯示目前時間、日期和我下一場會議」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd29-weather.png" width="296" height="128" loading="lazy" alt="2.9 吋黑白電子紙精簡天氣卡片（示意）">
+            <figcaption><h3>精簡天氣卡</h3><p class="say">「把今天台北的天氣做成 296×128 黑白卡片傳到電子紙」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd29-todo.png" width="296" height="128" loading="lazy" alt="2.9 吋黑白電子紙今日待辦清單（示意）">
+            <figcaption><h3>今日待辦</h3><p class="say">「把我今天的待辦事項畫成勾選清單」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd29-status.png" width="296" height="128" loading="lazy" alt="2.9 吋黑白電子紙書房環境數據與曲線圖（示意）">
+            <figcaption><h3>環境與數據</h3><p class="say">「顯示書房溫度、濕度、CO2 和趨勢小圖」</p></figcaption>
+          </figure>
+        </div>
+        </div>
+        <p class="credit">畫面皆為示意：4.2″ 以三色 Floyd-Steinberg 抖動方式產生，2.9″ 示意圖以黑白 4×4 Bayer 抖動方式產生（韌體顯示圖片時會優先使用 Floyd-Steinberg，記憶體不足時退回 4×4 Bayer）。赤富士、神奈川沖浪裏為葛飾北齋作品，地出照片來自 NASA，皆為公有領域。</p>
       </div>
     </section>
 
     <section class="band alt" id="hardware">
       <div class="wrap">
         <p class="sec-num">03 · 硬體</p>
-        <h2 class="sec">兩個零件、八條線</h2>
-        <p class="sec-lede">以下是 v1 接線。電子紙模組的腳位名稱可能略有不同，對照功能接上即可。</p>
+        <h2 class="sec">支援兩種硬體組合</h2>
+        <p class="sec-lede">以下都是 v1 接線。電子紙模組的腳位名稱可能略有不同，對照功能接上即可。</p>
+        <div class="device-tabs" role="tablist" aria-label="選擇硬體接線" data-device-tabs>
+          <button type="button" class="device-tab" role="tab" id="hw-tab-42" data-device-tab="epd42" aria-controls="hw-panel-42" aria-selected="true">4.2″ 黑白紅三色</button>
+          <button type="button" class="device-tab" role="tab" id="hw-tab-29" data-device-tab="epd29" aria-controls="hw-panel-29" aria-selected="false" tabindex="-1">2.9″ 黑白雙色</button>
+        </div>
+        <div class="device-panel" role="tabpanel" id="hw-panel-42" data-device-panel="epd42" aria-labelledby="hw-tab-42">
         <div class="hw-grid">
           <div>
             <div class="part">
-              <h3>Waveshare ESP32-S3-Zero</h3>
-              <p>ESP32-S3，4 MB flash、2 MB PSRAM，USB-C 直接燒錄，不需要另外的 USB 轉序列晶片。</p>
+              <h3><a href="https://www.waveshare.com/esp32-s3-zero.htm">Waveshare ESP32-S3-Zero</a></h3>
+              <p>ESP32-S3，4 MB flash、2 MB PSRAM。</p>
             </div>
             <div class="part">
-              <h3>DKE DEPG0420 電子紙</h3>
-              <p>4.2 吋 400×300 黑白紅三色，SSD1683 控制器（與 Good Display GDEY042Z98 相容），SPI 介面。</p>
+              <h3>電子紙</h3>
+              <p>4.2 吋 400×300（119 PPI）。<br>DKE DEPG0420：黑白紅三色</p>
             </div>
             <div class="part">
               <h3>USB-C 資料線</h3>
@@ -150,6 +181,41 @@
               </tbody>
             </table>
           </div>
+        </div>
+        </div>
+        <div class="device-panel" role="tabpanel" id="hw-panel-29" data-device-panel="epd29" aria-labelledby="hw-tab-29" hidden>
+        <div class="hw-grid">
+          <div>
+            <div class="part">
+              <h3><a href="https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html">Nologo ESP32-C3 Super Mini Plus</a></h3>
+              <p>ESP32-C3，4 MB flash。</p>
+            </div>
+            <div class="part">
+              <h3>電子紙</h3>
+              <p>2.9 吋 128×296（橫向顯示 296×128，111 PPI）。<br>WFT0290CZ10：黑白、4 階灰階<br>E029A01：黑白雙色</p>
+            </div>
+            <div class="part">
+              <h3>USB-C 資料線</h3>
+              <p>要能傳資料的線，只能充電的線無法燒錄。</p>
+            </div>
+          </div>
+          <div class="wiring-card">
+            <h3>v1 接線</h3>
+            <table class="wiring">
+              <thead><tr><th>電子紙</th><th>ESP32-C3 Super Mini Plus</th></tr></thead>
+              <tbody>
+                <tr><td><span class="pin">SCK / CLK</span></td><td><span class="pin gpio">GPIO6</span></td></tr>
+                <tr><td><span class="pin">SDA / MOSI / DIN</span></td><td><span class="pin gpio">GPIO7</span></td></tr>
+                <tr><td><span class="pin">CS</span></td><td><span class="pin gpio">GPIO10</span></td></tr>
+                <tr><td><span class="pin">DC</span></td><td><span class="pin gpio">GPIO3</span></td></tr>
+                <tr><td><span class="pin">RES / RST</span></td><td><span class="pin gpio">GPIO4</span></td></tr>
+                <tr><td><span class="pin">BUSY</span></td><td><span class="pin gpio">GPIO20</span></td></tr>
+                <tr><td><span class="pin">VCC</span></td><td><span class="pin">3V3</span></td></tr>
+                <tr><td><span class="pin">GND</span></td><td><span class="pin">GND</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
         </div>
       </div>
     </section>

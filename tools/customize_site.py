@@ -20,11 +20,12 @@ TITLE_EN = "Muse e-Paper Gadget · 電子紙 Muse 小裝置"
 TITLE_JA = "Muse e-Paper Gadget · 電子ペーパー Muse ガジェット"
 LEDE_EN = (
     "Install the open source Muse Gadget firmware on a Waveshare ESP32-S3-Zero "
-    "wired to a DEPG0420 4.2-inch black, white and red e-paper (v1 wiring). "
-    "An unofficial community build, not made or supported by Meta."
+    "(DEPG0420 4.2-inch BWR e-paper) or Nologo ESP32-C3 Super Mini Plus (WFT0290CZ10 / E029A01 "
+    "2.9-inch e-paper). An unofficial community build, not made or supported by Meta."
 )
 LEDE_JA = (
-    "Waveshare ESP32-S3-Zero と DEPG0420 4.2インチ 3色電子ペーパー（v1 配線）に、"
+    "Waveshare ESP32-S3-Zero（DEPG0420 4.2インチ 3色電子ペーパー）または "
+    "Nologo ESP32-C3 Super Mini Plus（WFT0290CZ10 / E029A01 2.9インチ 電子ペーパー）に、"
     "オープンソースの Muse Gadget ファームウェアを書き込みます。"
     "Meta によるものではない非公式のコミュニティビルドです。"
 )
@@ -93,7 +94,10 @@ def main():
          '        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>')
     # Before page.js, so it takes Web Serial's own requestPort, not the installer's wrapper.
     edit(index, '<script type="module" src="page.js"></script>',
-         '<script type="module" src="pair-confirm.js"></script>\n  <script type="module" src="page.js"></script>')
+         '<script type="module" src="pair-confirm.js"></script>\n'
+         '  <script type="module" src="device-tabs.js"></script>\n'
+         '  <script type="module" src="board-options.js"></script>\n'
+         '  <script type="module" src="page.js"></script>')
 
 
 if __name__ == "__main__":
