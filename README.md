@@ -122,7 +122,8 @@ python -m esptool --chip esp32c3 -b 460800 write-flash @flash_args
 - **確認配對**：BOOT 鍵裝進外殼後不易按到，韌體預設開啟 `CONFIG_HOMEHUB_PAIR_CONFIRM_USB`，改由安裝網頁經 USB 送出確認（拆殼按 BOOT 也可）。USB 確認只在等待確認時有效；平時建議拔掉 USB 線。
 - **更換 Wi-Fi／重置**：接上 USB 到安裝網頁的「維護」區塊按 **重置配對／Wi-Fi**（或對序列埠送 `>setup.reset`）。會清除配對與 Wi-Fi 設定，並**保留 SDK token**；重開機後回到藍牙廣播即可重新配對。
 - **家庭網路通道（home-network tunnel）**：預設關閉（Muse 只能傳畫面，碰不到你家的區網）。支援的板子（S3-Zero）在安裝網頁可勾選開啟，讓 Muse 透過這台裝置存取區網與網際網路；建議放在訪客網路或隔離的 VLAN。
-- **更新**：4 MB flash 只放得下一個 app，不支援無線更新。回到安裝網頁重新安裝即可，配對、Wi-Fi 設定和 token 都會保留。
+- **更新**：4 MB flash 只放得下一個 app，不支援無線更新。回到安裝網頁重新安裝即可，配對、Wi-Fi 設定和 token 都會保留（不要勾選「Erase device」）。
+- **清除裝置（Erase device）**：安裝時會詢問，預設不勾，更新時也不需要。只有這些情況才勾：板子之前裝過別的韌體、重新安裝後仍不正常，或要把裝置送人（重置配對會保留 SDK token，清除才會刪掉）。清除後，配對、Wi-Fi 設定和 token 都會刪除，需要重新送出 token 並配對。
 
 ## 開發
 

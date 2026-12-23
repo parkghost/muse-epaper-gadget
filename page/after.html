@@ -67,6 +67,17 @@
           <summary>怎麼更新韌體？</summary>
           <p>這塊板子只有 4 MB flash，不支援無線更新。回到這個網頁重新安裝即可，配對、Wi-Fi 設定和 token 都會保留。</p>
         </details>
+        <details id="faq-erase">
+          <summary>安裝時的「Erase device」要勾選嗎？</summary>
+          <p>一般<strong>不用勾</strong>（預設就是不勾）。更新韌體、重新安裝、切換選項或更換 Wi-Fi 都不需要清除。</p>
+          <p>以下情況才需要勾選：</p>
+          <ul>
+            <li>板子之前裝過別的韌體（例如 ESPHome 或其他專案），第一次改裝這個韌體。</li>
+            <li>重新安裝後仍然不正常，例如一直重開機，或重置配對後還是連不上。</li>
+            <li>要把裝置送人或轉賣。「重置配對／Wi-Fi」會保留 SDK token，只有清除才會一併刪掉。</li>
+          </ul>
+          <p>勾選後，配對、Wi-Fi 設定和 SDK token 會<strong>全部刪除，無法復原</strong>。清除後要重新送出 token（安裝前先在步驟 1 填好，網頁會自動送出），再到 Muse app 重新配對。如果是要送人，請不要填 token。</p>
+        </details>
         <details>
           <summary>我的 SDK token 安全嗎？</summary>
           <p>網頁上的韌體不含任何 token。你填的 token 只會經 USB 寫進你自己的裝置，並保存在裝置裡；除非勾選「Remember this token」，網頁不會保存它。</p>

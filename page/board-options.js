@@ -1,3 +1,11 @@
+// A link to an answer in the FAQ opens it.
+for (const link of document.querySelectorAll('a[href^="#faq-"]')) {
+  link.addEventListener("click", () => {
+    const answer = document.querySelector(link.getAttribute("href"));
+    if (answer) answer.open = true;
+  });
+}
+
 (() => {
   const realSelect = document.getElementById("board");
   if (!realSelect) return;
