@@ -1,0 +1,27 @@
+[
+  {
+    "path": "epd42",
+    "title": {
+      "zh-Hant": "4.2″ 黑白紅三色電子紙",
+      "en": "4.2″ black/white/red e-paper",
+      "ja": "4.2″ 3色電子ペーパー"
+    },
+    "boards": [
+      "waveshare-s3-zero-depg0420-v1",
+      "waveshare-s3-zero-depg0420-v1-tunnel"
+    ]
+  },
+  {
+    "path": "epd29",
+    "title": {
+      "zh-Hant": "2.9″ 黑白／灰階電子紙",
+      "en": "2.9″ black/white and gray e-paper",
+      "ja": "2.9″ 白黒／グレー電子ペーパー"
+    },
+    "boards": [
+      "nologo-c3-super-mini-plus-gdew029t5d",
+      "nologo-c3-super-mini-plus-gdew029t5d-gray4",
+      "nologo-c3-super-mini-plus-gdeh029a1"
+    ]
+  }
+]

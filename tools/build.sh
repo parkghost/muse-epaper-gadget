@@ -14,6 +14,10 @@
 # A boards.json entry builds the SDK board "sdk_board" (default: its "board")
 # with the sdkconfig lines in "fragment" added last, so two entries can be the
 # same board built two ways; each fragment line must end up in the build.
+#
+# Each pages.json entry gets its own install page, site/PATH/, with only its
+# boards; site/index.html links to them. The paths and the panel_key values in
+# boards.json are public links (short URLs): don't rename them.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SDK="$ROOT/sdk"
@@ -79,21 +83,45 @@ for b in json.load(open(sys.argv[1])):
     fi
 }
 
-assemble_site() {
-    mkdir -p "$SITE"
-    cp "$SDK"/web-flasher/index.html "$SDK"/web-flasher/*.js "$SITE/"
-    cp "$ROOT/boards.json" "$SITE/"
-    cp "$ROOT/page/pair-confirm.js" "$SITE/"
-    cp "$ROOT/page/device-tabs.js" "$SITE/"
-    cp "$ROOT/page/board-options.js" "$SITE/"
-    rm -rf "$SITE/img" "$SITE/vendor"
-    cp -R "$ROOT/page/img" "$SITE/"
-    mkdir "$SITE/vendor"
-    cp -R "$SDK/web-flasher/vendor/esp-web-tools" "$SITE/vendor/"
-    python3 "$ROOT/tools/customize_site.py" "$SITE" "$SDK_URL"
-    python3 "$SDK/web-flasher/stamp_modules.py" "$SITE" "$VERSION"
+# assemble_page DIR PAGE: the install page of PAGE, a pages.json path, in DIR
+# next to its firmware/.
+assemble_page() {
+    local dir="$1" page="$2"
+    mkdir -p "$dir"
+    cp "$SDK"/web-flasher/index.html "$SDK"/web-flasher/*.js "$dir/"
+    cp "$ROOT/boards.json" "$dir/"
+    cp "$ROOT/page/pair-confirm.js" "$dir/"
+    cp "$ROOT/page/board-options.js" "$dir/"
+    rm -rf "$dir/img" "$dir/vendor"
+    cp -R "$ROOT/page/img" "$dir/"
+    mkdir "$dir/vendor"
+    cp -R "$SDK/web-flasher/vendor/esp-web-tools" "$dir/vendor/"
+    python3 "$ROOT/tools/customize_site.py" "$dir" "$SDK_URL" "$page"
+    python3 "$SDK/web-flasher/stamp_modules.py" "$dir" "$VERSION"
     # The footer links the SDK commit the firmware was built from.
-    printf '{"commit": "%s"}\n' "$(git -C "$SDK" rev-parse HEAD)" > "$SITE/build.json"
+    printf '{"commit": "%s"}\n' "$(git -C "$SDK" rev-parse HEAD)" > "$dir/build.json"
+}
+
+assemble_site() {
+    # The entry page: links to the devices' pages, installs nothing itself.
+    mkdir -p "$SITE"
+    cp "$SDK/web-flasher/index.html" "$SITE/"
+    rm -rf "$SITE/img"
+    cp -R "$ROOT/page/img" "$SITE/"
+    python3 "$ROOT/tools/customize_site.py" "$SITE" "$SDK_URL"
+    # The flasher finds its files relative to the page, so each device's page
+    # is a complete copy with only that device's firmware.
+    local path boards board
+    while IFS='|' read -r path boards; do
+        rm -rf "${SITE:?}/$path"
+        mkdir -p "$SITE/$path/firmware"
+        for board in $boards; do
+            cp -R "$SITE/firmware/$board" "$SITE/$path/firmware/"
+        done
+        assemble_page "$SITE/$path" "$path"
+    done < <(python3 -c 'import json, sys
+for p in json.load(open(sys.argv[1])):
+    print(p["path"], " ".join(p["boards"]), sep="|")' "$ROOT/pages.json")
     echo "site ready in $SITE"
 }
 

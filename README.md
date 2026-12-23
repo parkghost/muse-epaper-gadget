@@ -2,7 +2,14 @@
 
 把電子紙開發板變成 Muse Gadget：顯示連線狀態，也能讓 Muse 傳圖片過來顯示。
 
-**網頁安裝：<https://parkghost.github.io/muse-epaper-gadget/>**
+**網頁安裝：<https://parkghost.github.io/muse-epaper-gadget/>**（入口頁，選擇裝置後進入安裝頁），或直接打開你的裝置的安裝頁：
+
+| 主板 | 面板 | 安裝頁 |
+|---|---|---|
+| ESP32-S3-Zero | 4.2″ DEPG0420 黑白紅三色 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd42/?panel=depg0420-bwr) |
+| ESP32-C3 Super Mini Plus | 2.9″ WFT0290CZ10 黑白 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd29/?panel=wft0290cz10-bw) |
+| ESP32-C3 Super Mini Plus | 2.9″ WFT0290CZ10 4 階灰階 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd29/?panel=wft0290cz10-gray4) |
+| ESP32-C3 Super Mini Plus | 2.9″ E029A01 黑白 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd29/?panel=e029a01-bw) |
 
 > 非官方社群版本，與 Meta 無關。韌體來自開源的
 > [Muse Gadget SDK](https://github.com/meta/muse-gadget-sdk)，加上這些板子的驅動
@@ -83,8 +90,8 @@
 ## 安裝
 
 1. 到 [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens)（Account > SDK tokens）取得你的 SDK token。
-2. 用桌機的 Chrome 或 Edge 打開[安裝網頁](https://parkghost.github.io/muse-epaper-gadget/)，以 USB 接上板子。找不到裝置時，按住 **BOOT** 再插上 USB。
-3. 填入 SDK token，依序選擇 **主板／接線** 與 **面板**（支援 home-network tunnel 的板子才會出現勾選框），按 **連接並安裝**。完成後網頁會寫入 token 並重開機。
+2. 用桌機的 Chrome 或 Edge 從上方表格打開你的裝置的安裝頁，以 USB 接上板子。找不到裝置時，按住 **BOOT** 再插上 USB。
+3. 填入 SDK token，確認頁面顯示的裝置與面板正確（支援 home-network tunnel 的板子會出現勾選框），按 **連接並安裝**。完成後網頁會寫入 token 並重開機。
 4. 在 Muse app 的「設定 → 裝置」頁面，打開最下方 **開發人員模式 → 允許社群裝置**（沒開的話找不到這台裝置）。社群裝置未經 Meta 驗證，可以取得你 agent 的完整使用權限。
 5. 板子保持接在電腦上，在網頁「連上 Muse」區塊按 **連接裝置**。
 6. 在 Muse app「設定 → 裝置」按右上角 **+** 新增裝置，選擇 `MuseGadget-Disp-XXXXXX`。電子紙顯示 `Confirm on the web page` 後，在網頁按 **確認配對**，再到 app 設定 Wi-Fi。
@@ -119,7 +126,7 @@ python -m esptool --chip esp32c3 -b 460800 write-flash @flash_args
 
 ## 開發
 
-韌體原始碼在 `sdk/` submodule（ESP-IDF v6.0.3）。`tools/build.sh` 會建置 `boards.json` 列出的板子，再用 SDK 內附的 web flasher 組出 `site/`：
+韌體原始碼在 `sdk/` submodule（ESP-IDF v6.0.3）。`tools/build.sh` 會建置 `boards.json` 列出的板子，再用 SDK 內附的 web flasher 組出 `site/`：入口頁，加上 `pages.json` 列出的各裝置安裝頁：
 
 ```sh
 git clone --recurse-submodules https://github.com/parkghost/muse-epaper-gadget.git
@@ -133,6 +140,8 @@ docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/project -w /project e
 docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/project -w /project espressif/idf:v6.0.3 \
   bash -c 'git config --global --add safe.directory "*"; . $IDF_PATH/export.sh >/dev/null; tools/build.sh --board nologo-c3-super-mini-plus-gdew029t5d'
 ```
+
+安裝頁網址是 `<pages.json 的 path>/?panel=<boards.json 的 panel_key>`。`panel_key` 用面板型號加色彩模式命名；沒帶 `?panel=` 而該頁有多種面板時，會顯示面板選單。這些網址會做成短址發給使用者，發佈後請勿改名。新增面板時，在 `boards.json` 加一筆，把 `board` 加進 `pages.json` 對應的頁面，並在 `page/before.html` 的入口頁卡片加上連結。
 
 推送到 `main` 時，GitHub Actions 會以 matrix 並行建置 `boards.json` 的所有板子，並由輕量 job 組出並部署網頁；發佈 release 時會把燒錄檔 zip 附加到該 release。
 

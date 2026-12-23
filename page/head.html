@@ -1,4 +1,4 @@
-  <meta name="description" content="把 Waveshare ESP32-S3-Zero（4.2 吋黑白紅三色電子紙）或 Nologo ESP32-C3 Super Mini Plus（2.9 吋黑白電子紙）變成 Muse Gadget：顯示狀態，也能顯示 Muse 傳來的圖片。用瀏覽器直接安裝。">
+  <meta name="description" content="<!--@ all -->把 Waveshare ESP32-S3-Zero（4.2 吋黑白紅三色電子紙）或 Nologo ESP32-C3 Super Mini Plus（2.9 吋黑白電子紙）變成 Muse Gadget<!--@ end --><!--@ epd42 -->把 Waveshare ESP32-S3-Zero（4.2 吋黑白紅三色電子紙）變成 Muse Gadget<!--@ end --><!--@ epd29 -->把 Nologo ESP32-C3 Super Mini Plus（2.9 吋黑白／灰階電子紙）變成 Muse Gadget<!--@ end -->：顯示狀態，也能顯示 Muse 傳來的圖片。用瀏覽器直接安裝。">
   <style>
     /* A soft, rounded look in the spirit of the Muse app, over the web
        flasher's own variables. Light only. */
@@ -35,6 +35,9 @@
     .nav-links a.cta { background: var(--text); color: #fff; font-weight: 600; }
 
     .hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding-block: 72px 64px; }
+    .hero-inner.solo { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-block: 72px 24px; }
+    .solo .lede-zh { margin-inline: auto; }
+    .solo .btn-row { justify-content: center; }
     .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--violet); background: var(--violet-soft); border-radius: 999px; padding: 4px 14px; margin: 0 0 18px; }
     .hero h1 { font-weight: 700; font-size: clamp(34px, 5.6vw, 54px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.01em; }
     .hero .lede-zh { margin: 0 0 30px; max-width: 25em; color: var(--muted); font-size: 18px; }
@@ -63,6 +66,13 @@
     .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .case { margin: 0; background: var(--card); border-radius: var(--radius); padding: 14px 14px 20px; display: flex; flex-direction: column; gap: 14px; }
     .case img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #E4E4E8; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.06); box-sizing: border-box; image-rendering: pixelated; }
+    /* Both pictures take a 4:3 space, so the cards' text lines up. */
+    .device-card .shot { display: grid; align-items: center; aspect-ratio: 4 / 3; }
+    .device-card .shot + div { padding: 0 8px; }
+    @media (max-width: 600px) { .device-card .shot { aspect-ratio: auto; } }
+    .device-card p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+    .panel-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .panel-links .btn { font-size: 14.5px; padding: 13px 18px; }
     .epd-img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
     .credit { margin: 22px 0 0; font-size: 13px; color: var(--muted, #6E6E78); }
     .case figcaption { padding: 0 8px; }
@@ -75,12 +85,6 @@
     .feature p { margin: 0; color: var(--muted); font-size: 15.5px; }
     .ficon { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: var(--shadow); color: var(--text); }
 
-    .device-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; margin: 0 0 24px; background: var(--card); border-radius: 999px; box-shadow: var(--shadow); }
-    .band.alt .device-tabs { background: var(--bg); box-shadow: none; }
-    .device-tab { font: inherit; font-size: 14.5px; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: background .15s, color .15s; white-space: nowrap; }
-    .device-tab:hover { color: var(--text); }
-    .device-tab[aria-selected="true"] { background: var(--text); color: #fff; }
-    .device-panel[hidden] { display: none; }
     .hw-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; align-items: start; }
     .part { background: var(--card); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 16px; box-shadow: var(--shadow); }
     .part h3 { font-size: 17px; margin: 0 0 4px; }
@@ -95,6 +99,7 @@
     .pin.gpio { background: var(--violet-soft); color: #5B3FB0; }
 
     /* The flasher itself. */
+    .board-fixed { margin: 0; font-weight: 600; }
     .install-band { padding: 72px 0 32px; }
     .install-head { max-width: 40rem; margin: 0 auto 28px; padding: 0 1rem; text-align: center; }
     .install-head p { color: var(--muted); margin: 0; font-size: 17px; }
@@ -148,6 +153,8 @@
       .hero-inner { grid-template-columns: 1fr; padding-block: 48px; }
       .features, .hw-grid { grid-template-columns: 1fr; }
       .nav-links a.opt { display: none; }
+      .nav-inner { padding-left: 14px; gap: 8px; }
+      .nav-brand { font-size: 15.5px; gap: 8px; }
       .band.alt { border-radius: 32px; margin: 0 6px; }
     }
   </style>

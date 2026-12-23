@@ -1,4 +1,5 @@
   <div lang="zh-Hant">
+<!--@ epd42 epd29 -->
     <section class="band alt" id="setup">
       <div class="wrap">
         <p class="sec-num">05 · 設定</p>
@@ -19,7 +20,7 @@
           <li><h3>在 Muse app 新增裝置</h3><p>在 Muse app 進入「設定 → 裝置」，按右上角的 <strong>+</strong>，選擇名稱為 <code>MuseGadget-Disp-XXXXXX</code> 的裝置。</p></li>
           <li><h3>在網頁按「確認配對」</h3><p>電子紙會顯示「Confirm on the web page」。提示畫好後，上方的「確認配對」按鈕才會啟用（電子紙刷新約需 5 秒），按下即可完成配對。如果拆開外殼，按一下 BOOT 也可以。</p></li>
           <li><h3>設定 Wi-Fi</h3><p>依照 app 指示選擇 Wi-Fi 並輸入密碼，裝置連上後會顯示 agent 名稱。</p></li>
-          <li><h3>請 Muse 傳圖片過來</h3><p>例如：「把今天的天氣畫到電子紙上」。圖片下載後，4.2″ 三色約 13 秒、2.9″ 黑白約 5 秒完成刷新。</p></li>
+          <li><h3>請 Muse 傳圖片過來</h3><p>例如：「把今天的天氣畫到電子紙上」。<!--@ epd42 -->圖片下載後約 13 秒完成刷新。<!--@ end --><!--@ epd29 -->圖片下載後就會開始刷新，黑白約 5 秒完成。<!--@ end --></p></li>
         </ol>
       </div>
     </section>
@@ -48,17 +49,19 @@
           <summary>Muse app 找不到 MuseGadget-Disp 裝置？</summary>
           <p>先確認 Muse app「設定 → 裝置」頁面最下方的「開發人員模式 → 允許社群裝置」已經打開。另外請確認電子紙顯示的是等待配對的畫面，而且手機藍牙已開啟。</p>
         </details>
+<!--@ epd42 -->
         <details>
           <summary>「啟用家庭網路通道（home-network tunnel）」要勾選嗎？</summary>
-          <p>建議<strong>不要勾選</strong>（預設關閉）：Muse 只能傳畫面到電子紙，碰不到你家的區網。勾選後，Muse 可以透過這台裝置存取家裡的裝置和網路，例如用社群 skill 控制燈或喇叭；這等於讓雲端的 Muse 進到你家網路，請把裝置接在訪客網路或隔離的網段。這個選項只有支援的板子（例如 S3-Zero）才會出現，隨時可以回到這個網頁切換重裝，配對和設定都會保留。</p>
+          <p>建議<strong>不要勾選</strong>（預設關閉）：Muse 只能傳畫面到電子紙，碰不到你家的區網。勾選後，Muse 可以透過這台裝置存取家裡的裝置和網路，例如用社群 skill 控制燈或喇叭；這等於讓雲端的 Muse 進到你家網路，請把裝置接在訪客網路或隔離的網段。隨時可以回到這個網頁切換重裝，配對和設定都會保留。</p>
         </details>
+<!--@ end -->
         <details>
           <summary>按下安裝後找不到裝置？</summary>
           <p>確認用的是能傳資料的 USB 線，並使用桌機的 Chrome 或 Edge。還是找不到時，按住板子上的 BOOT 鍵再插上 USB，進入下載模式後重試。</p>
         </details>
         <details>
           <summary>畫面一直閃、刷新很慢，是壞了嗎？</summary>
-          <p>不是。4.2″ 三色電子紙完整刷新約 13 秒（快速刷新約 5 秒），過程中會黑白紅交替閃爍；2.9″ 黑白電子紙完整刷新約 5 秒（局部刷新約 2 秒）。狀態畫面會使用局刷／快刷（連續 10 次後補一次全刷清殘影），Muse 傳來的圖片則一律全刷。刷新完成後畫面就會穩定。</p>
+          <p>不是。<!--@ epd42 -->三色電子紙完整刷新約 13 秒（快速刷新約 5 秒），過程中會黑白紅交替閃爍。<!--@ end --><!--@ epd29 -->黑白電子紙完整刷新約 5 秒（局部刷新約 2 秒），過程中會交替閃爍。<!--@ end -->狀態畫面會使用局刷／快刷（連續 10 次後補一次全刷清殘影），Muse 傳來的圖片則一律全刷。刷新完成後畫面就會穩定。</p>
         </details>
         <details>
           <summary>怎麼更新韌體？</summary>
@@ -69,16 +72,17 @@
           <p>網頁上的韌體不含任何 token。你填的 token 只會經 USB 寫進你自己的裝置，並保存在裝置裡；除非勾選「Remember this token」，網頁不會保存它。</p>
         </details>
         <details>
-          <summary>可以顯示紅色以外的顏色嗎？</summary>
-          <p>4.2″（DEPG0420）有黑、白、紅三種墨水，其他顏色會抖動成三色點；2.9″（WFT0290CZ10 / E029A01）只有黑、白兩色（WFT0290CZ10 另有 4 階灰階版），其他顏色會以 Floyd-Steinberg 抖動成黑白或灰階點（記憶體不足時退回 4×4 Bayer）。想要最清楚的畫面，請讓 Muse 用對應面板的原生色來畫。</p>
+          <summary><!--@ epd42 -->可以顯示紅色以外的顏色嗎？<!--@ end --><!--@ epd29 -->可以顯示彩色嗎？<!--@ end --></summary>
+          <p><!--@ epd42 -->面板有黑、白、紅三種墨水，其他顏色會抖動成三色點。<!--@ end --><!--@ epd29 -->面板顯示黑白或 4 階灰階（依面板韌體），其他顏色會抖動成黑白或灰階點。<!--@ end -->想要最清楚的畫面，請讓 Muse 用面板的原生色來畫。</p>
         </details>
       </div>
     </section>
 
+<!--@ end -->
     <footer class="site-foot">
       <div class="wrap">
         <p>非官方社群專案，與 Meta 無關。韌體來自開源的 <a href="https://github.com/meta/muse-gadget-sdk">Muse Gadget SDK</a>，加上這塊板子的驅動（<a href="https://github.com/parkghost/muse-gadget-sdk/tree/brandon/main">parkghost/muse-gadget-sdk</a>）。</p>
-        <p><a href="https://github.com/parkghost/muse-epaper-gadget">GitHub</a> · Apache License 2.0</p>
+        <p><!--@ epd42 epd29 --><a href="../">其他電子紙裝置</a> · <!--@ end --><a href="https://github.com/parkghost/muse-epaper-gadget">GitHub</a> · Apache License 2.0</p>
       </div>
     </footer>
   </div>

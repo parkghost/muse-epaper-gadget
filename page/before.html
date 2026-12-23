@@ -8,47 +8,93 @@
           Muse e-Paper Gadget
         </a>
         <div class="nav-links">
+<!--@ all -->
+          <a class="opt" href="#features">特色</a>
+          <a class="cta" href="#devices">裝置</a>
+<!--@ end -->
+<!--@ epd42 epd29 -->
           <a class="opt" href="#features">特色</a>
           <a class="opt" href="#cases">用法</a>
           <a class="opt" href="#hardware">硬體</a>
           <a class="opt" href="#setup">設定</a>
           <a class="opt" href="#faq">常見問題</a>
           <a class="cta" href="#install-guide">安裝</a>
+<!--@ end -->
         </div>
       </div>
     </nav>
 
     <header class="hero" id="top">
-      <div class="wrap hero-inner">
+      <div class="wrap hero-inner<!--@ all --> solo<!--@ end -->">
         <div>
-          <p class="eyebrow">Muse Gadget · 4.2″ 三色 / 2.9″ 黑白電子紙</p>
+          <p class="eyebrow">Muse Gadget · <!--@ all -->4.2″ 三色 / 2.9″ 黑白電子紙<!--@ end --><!--@ epd42 -->4.2″ 黑白紅三色電子紙<!--@ end --><!--@ epd29 -->2.9″ 黑白／4 階灰階電子紙<!--@ end --></p>
           <h1>讓 Muse 把畫面<br>傳到你的電子紙</h1>
-          <p class="lede-zh">支援 4.2 吋黑白紅三色與 2.9 吋黑白／4 階灰階電子紙。天氣、股票、新聞、行程、時鐘，跟 Muse 說一聲就畫到紙上，也能排程每天自動更新，斷電也不會消失。</p>
+          <p class="lede-zh"><!--@ all -->支援 4.2 吋黑白紅三色與 2.9 吋黑白／4 階灰階電子紙。<!--@ end -->天氣、股票、新聞、行程、時鐘，跟 Muse 說一聲就畫到紙上，也能排程每天自動更新，斷電也不會消失。</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="#install-guide">開始安裝
+            <!--@ all --><a class="btn btn-primary" href="#devices">選擇你的裝置<!--@ end --><!--@ epd42 epd29 --><a class="btn btn-primary" href="#install-guide">開始安裝<!--@ end -->
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-ghost" href="https://github.com/parkghost/muse-epaper-gadget">GitHub</a>
           </div>
         </div>
 
+<!--@ epd42 epd29 -->
         <div class="demo" aria-label="使用情境示意">
           <div class="chat">
-            <div class="bubble me">每天早上 7 點，把頭條新聞、天氣、台股和我今天的行程整理成一頁放到電子紙上</div>
+            <div class="bubble me"><!--@ epd42 -->每天早上 7 點，把頭條新聞、天氣、台股和我今天的行程整理成一頁放到電子紙上<!--@ end --><!--@ epd29 -->每天早上 7 點，把今天台北的天氣做成小卡片放到電子紙上<!--@ end --></div>
             <div class="bubble muse">好的，每天 07:00 整理好就傳過去。</div>
           </div>
           <div class="device">
             <div class="device-bezel">
+<!--@ epd42 -->
               <img class="epd-img" src="img/headline.png" width="400" height="300" alt="電子紙顯示今日頭條：冷氣團今晚到，附雪山插圖（示意）">
+<!--@ end -->
+<!--@ epd29 -->
+              <img class="epd-img" src="img/epd29-weather.png" width="296" height="128" alt="2.9 吋電子紙顯示精簡天氣卡片（示意）">
+<!--@ end -->
             </div>
           </div>
         </div>
+<!--@ end -->
       </div>
     </header>
 
+<!--@ all -->
+    <section class="band" id="devices">
+      <div class="wrap">
+        <p class="sec-num">選擇裝置</p>
+        <h2 class="sec">你的電子紙是哪一種？</h2>
+        <p class="sec-lede">每種裝置有自己的頁面，包含安裝、配對與接線說明。已經安裝過的話，更新韌體、更換 Wi-Fi 或重新配對也在同一頁。</p>
+        <div class="cases">
+          <article class="case device-card">
+            <div class="shot"><img src="img/headline.png" width="400" height="300" alt="4.2 吋三色電子紙顯示今日頭條（示意）"></div>
+            <div>
+              <h3>4.2″ 黑白紅三色</h3>
+              <p>400×300 · Waveshare ESP32-S3-Zero</p>
+              <div class="panel-links">
+                <a class="btn btn-primary" href="epd42/?panel=depg0420-bwr">DEPG0420 三色</a>
+              </div>
+            </div>
+          </article>
+          <article class="case device-card">
+            <div class="shot"><img src="img/epd29-clock.png" width="296" height="128" alt="2.9 吋黑白電子紙顯示時鐘與行程（示意）"></div>
+            <div>
+              <h3>2.9″ 黑白／4 階灰階</h3>
+              <p>296×128 · Nologo ESP32-C3 Super Mini Plus</p>
+              <div class="panel-links">
+                <a class="btn btn-primary" href="epd29/?panel=wft0290cz10-bw">WFT0290CZ10 黑白</a>
+                <a class="btn btn-primary" href="epd29/?panel=wft0290cz10-gray4">WFT0290CZ10 灰階</a>
+                <a class="btn btn-primary" href="epd29/?panel=e029a01-bw">E029A01 黑白</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+<!--@ end -->
     <section class="band alt" id="features">
       <div class="wrap">
-        <p class="sec-num">01 · 特色</p>
+        <p class="sec-num"><!--@ epd42 epd29 -->01 · <!--@ end -->特色</p>
         <h2 class="sec">安安靜靜待著，需要時才換畫面</h2>
         <p class="sec-lede">它是 Muse 的一個小裝置：連上之後，Muse 就能把要給你看的東西畫到紙上。</p>
         <div class="features">
@@ -58,9 +104,9 @@
             <p>請 Muse 傳行程、提醒、天氣或任何圖片，畫面就會出現在電子紙上。</p>
           </div>
           <div class="feature">
-            <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5" fill="#121214"/><circle cx="15.5" cy="12" r="5" fill="#C8202A" fill-opacity=".9"/></svg></span>
-            <h3>三色與黑白電子紙</h3>
-            <p>支援 4.2″ 400×300 黑白紅三色與 2.9″ 296×128 黑白雙色。照片會自動抖動，文字、圖表和插畫最清楚。</p>
+            <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5" fill="#121214"/><!--@ all epd42 --><circle cx="15.5" cy="12" r="5" fill="#C8202A" fill-opacity=".9"/><!--@ end --><!--@ epd29 --><circle cx="15.5" cy="12" r="5" fill="#A0A0A8" fill-opacity=".9"/><!--@ end --></svg></span>
+            <h3><!--@ all -->三色與黑白電子紙<!--@ end --><!--@ epd42 -->黑白紅三色電子紙<!--@ end --><!--@ epd29 -->黑白／灰階電子紙<!--@ end --></h3>
+            <p><!--@ all -->支援 4.2″ 400×300 黑白紅三色與 2.9″ 296×128 黑白雙色。<!--@ end --><!--@ epd42 -->4.2″ 400×300，黑、白、紅三色。<!--@ end --><!--@ epd29 -->2.9″ 296×128，黑白或 4 階灰階（依面板韌體）。<!--@ end -->照片會自動抖動，文字、圖表和插畫最清楚。</p>
           </div>
           <div class="feature">
             <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -71,16 +117,13 @@
       </div>
     </section>
 
+<!--@ epd42 epd29 -->
     <section class="band" id="cases">
       <div class="wrap">
         <p class="sec-num">02 · 用法</p>
         <h2 class="sec">跟 Muse 說一聲，紙上就換好</h2>
-        <p class="sec-lede">Muse 會依面板解析度排版：4.2″ 三色（400×300）適合新聞、股票與插畫；2.9″ 黑白（296×128）適合放在桌面的時鐘、天氣、待辦與環境數據。說一次是即時更新，說「每天」「每小時」就會照排程自動更新。</p>
-        <div class="device-tabs" role="tablist" aria-label="選擇電子紙裝置" data-device-tabs>
-          <button type="button" class="device-tab" role="tab" id="cases-tab-42" data-device-tab="epd42" aria-controls="cases-panel-42" aria-selected="true">4.2″ 黑白紅三色</button>
-          <button type="button" class="device-tab" role="tab" id="cases-tab-29" data-device-tab="epd29" aria-controls="cases-panel-29" aria-selected="false" tabindex="-1">2.9″ 黑白雙色</button>
-        </div>
-        <div class="device-panel" role="tabpanel" id="cases-panel-42" data-device-panel="epd42" aria-labelledby="cases-tab-42">
+        <p class="sec-lede"><!--@ epd42 -->400×300 的三色畫面適合新聞、股票與插畫。<!--@ end --><!--@ epd29 -->296×128 的畫面適合放在桌面的時鐘、天氣、待辦與環境數據。<!--@ end -->說一次是即時更新，說「每天」「每小時」就會照排程自動更新。</p>
+<!--@ epd42 -->
         <div class="cases">
           <figure class="case">
             <img src="img/weather.png" width="400" height="300" loading="lazy" alt="台北週間天氣，紅色太陽和雲的漸層背景（示意）">
@@ -115,8 +158,8 @@
             <figcaption><h3>照片與畫作</h3><p class="say">「把這張照片放到電子紙上」</p></figcaption>
           </figure>
         </div>
-        </div>
-        <div class="device-panel" role="tabpanel" id="cases-panel-29" data-device-panel="epd29" aria-labelledby="cases-tab-29" hidden>
+<!--@ end -->
+<!--@ epd29 -->
         <div class="cases">
           <figure class="case">
             <img src="img/epd29-clock.png" width="296" height="128" loading="lazy" alt="2.9 吋黑白電子紙桌面時鐘與下一場行程（示意）">
@@ -135,21 +178,17 @@
             <figcaption><h3>環境與數據</h3><p class="say">「顯示書房溫度、濕度、CO2 和趨勢小圖」</p></figcaption>
           </figure>
         </div>
-        </div>
-        <p class="credit">畫面皆為示意：4.2″ 以三色 Floyd-Steinberg 抖動方式產生，2.9″ 示意圖以黑白 4×4 Bayer 抖動方式產生（韌體顯示圖片時會優先使用 Floyd-Steinberg，記憶體不足時退回 4×4 Bayer）。赤富士、神奈川沖浪裏為葛飾北齋作品，地出照片來自 NASA，皆為公有領域。</p>
+<!--@ end -->
+        <p class="credit"><!--@ epd42 -->畫面皆為示意，以三色 Floyd-Steinberg 抖動方式產生。赤富士、神奈川沖浪裏為葛飾北齋作品，地出照片來自 NASA，皆為公有領域。<!--@ end --><!--@ epd29 -->畫面皆為示意，以黑白 4×4 Bayer 抖動方式產生（韌體顯示圖片時會優先使用 Floyd-Steinberg，記憶體不足時退回 4×4 Bayer）。<!--@ end --></p>
       </div>
     </section>
 
     <section class="band alt" id="hardware">
       <div class="wrap">
         <p class="sec-num">03 · 硬體</p>
-        <h2 class="sec">支援兩種硬體組合</h2>
-        <p class="sec-lede">以下都是 v1 接線。電子紙模組的腳位名稱可能略有不同，對照功能接上即可。</p>
-        <div class="device-tabs" role="tablist" aria-label="選擇硬體接線" data-device-tabs>
-          <button type="button" class="device-tab" role="tab" id="hw-tab-42" data-device-tab="epd42" aria-controls="hw-panel-42" aria-selected="true">4.2″ 黑白紅三色</button>
-          <button type="button" class="device-tab" role="tab" id="hw-tab-29" data-device-tab="epd29" aria-controls="hw-panel-29" aria-selected="false" tabindex="-1">2.9″ 黑白雙色</button>
-        </div>
-        <div class="device-panel" role="tabpanel" id="hw-panel-42" data-device-panel="epd42" aria-labelledby="hw-tab-42">
+        <h2 class="sec">硬體與接線</h2>
+        <p class="sec-lede">以下是 v1 接線。電子紙模組的腳位名稱可能略有不同，對照功能接上即可。</p>
+<!--@ epd42 -->
         <div class="hw-grid">
           <div>
             <div class="part">
@@ -182,8 +221,8 @@
             </table>
           </div>
         </div>
-        </div>
-        <div class="device-panel" role="tabpanel" id="hw-panel-29" data-device-panel="epd29" aria-labelledby="hw-tab-29" hidden>
+<!--@ end -->
+<!--@ epd29 -->
         <div class="hw-grid">
           <div>
             <div class="part">
@@ -192,7 +231,7 @@
             </div>
             <div class="part">
               <h3>電子紙</h3>
-              <p>2.9 吋 128×296（橫向顯示 296×128，111 PPI）。<br>WFT0290CZ10：黑白、4 階灰階<br>E029A01：黑白雙色</p>
+              <p>2.9 吋 128×296（橫向顯示 296×128，111 PPI）。<br><!--@ epd29 -->WFT0290CZ10：黑白、4 階灰階<br>E029A01：黑白雙色<!--@ end --></p>
             </div>
             <div class="part">
               <h3>USB-C 資料線</h3>
@@ -216,7 +255,7 @@
             </table>
           </div>
         </div>
-        </div>
+<!--@ end -->
       </div>
     </section>
 
@@ -227,4 +266,5 @@
         <p>用桌機的 Chrome 或 Edge，以 USB 接上板子。先到 <a href="https://gadgets.muse.ai/settings/sdk-tokens">gadgets.muse.ai</a>（Account &gt; SDK tokens）取得你的 SDK token 填進下方，再按 <strong>連接並安裝</strong>。</p>
       </div>
     </section>
+<!--@ end -->
   </div>

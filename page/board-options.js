@@ -4,18 +4,21 @@
 
   const TEXT = {
     "zh-Hant": {
+      device: "裝置",
       board: "主板／接線",
       panel: "面板",
       tunnel: "啟用家庭網路通道（with home-network tunnel）",
       note: "讓 Muse 可透過這台裝置存取你家的區網與網路（例如控制燈、喇叭）。預設關閉，建議放在訪客網路或隔離的 VLAN。",
     },
     en: {
+      device: "Device",
       board: "Board / Wiring",
       panel: "Panel",
       tunnel: "Enable home-network tunnel",
       note: "Lets Muse reach your home LAN and the internet through this gadget. Off by default; put it on a guest network or isolated VLAN if enabled.",
     },
     ja: {
+      device: "デバイス",
       board: "基板／配線",
       panel: "パネル",
       tunnel: "ホームネットワークトンネルを有効にする（with home-network tunnel）",
@@ -68,6 +71,18 @@
       });
     }
 
+    // A device's own page (pages.json) lists one board. ?panel=KEY (a
+    // boards.json panel_key) in its link picks the panel too; a missing or
+    // unknown key leaves the choice of panels.
+    const oneBoard = groupMap.size === 1;
+    if (oneBoard) {
+      const key = new URLSearchParams(location.search).get("panel")?.toLowerCase();
+      const [[group, items]] = groupMap;
+      const linked = key && items.find((i) => boardMeta.get(i.base)?.panel_key === key);
+      if (linked) groupMap.set(group, [linked]);
+    }
+    const onePanel = oneBoard && [...groupMap.values()][0].length === 1;
+
     const boardPicker = document.createElement("select");
     boardPicker.id = "board-picker";
     for (const group of groupMap.keys()) {
@@ -101,9 +116,23 @@
     tunnelNote.id = "tunnel-note";
     tunnelNote.hidden = true;
 
+    const fixed = document.createElement("p");
+    fixed.className = "board-fixed";
+    fixed.id = "board-fixed";
+    fixed.hidden = !oneBoard;
+    if (oneBoard) {
+      const [[group, [item]]] = groupMap;
+      fixed.textContent = onePanel ? `${group} + ${item.panel}` : group;
+      boardPicker.hidden = true;
+    }
+    if (onePanel) {
+      panelPicker.hidden = true;
+      panelLabel.style.display = "none";
+    }
+
     const applyText = () => {
       const t = TEXT[currentLang()];
-      if (fieldLabel) fieldLabel.textContent = t.board;
+      if (fieldLabel) fieldLabel.textContent = onePanel ? t.device : t.board;
       panelLabel.textContent = t.panel;
       tunnelText.textContent = t.tunnel;
       tunnelNote.textContent = t.note;
@@ -149,7 +178,7 @@
     tunnelBox.checked = initialRaw.endsWith("-tunnel") && allValues.has(initialBase);
 
     realSelect.hidden = true;
-    realSelect.after(boardPicker, panelLabel, panelPicker, tunnelRow, tunnelNote);
+    realSelect.after(fixed, boardPicker, panelLabel, panelPicker, tunnelRow, tunnelNote);
 
     boardPicker.addEventListener("change", () => fillPanels(null));
     panelPicker.addEventListener("change", syncReal);

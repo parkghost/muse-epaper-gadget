@@ -3,6 +3,7 @@
     "board": "waveshare-s3-zero-depg0420-v1",
     "group": "Waveshare ESP32-S3-Zero (v1 接線)",
     "panel": "DEPG0420 4.2\" 黑白紅三色",
+    "panel_key": "depg0420-bwr",
     "name": "Waveshare ESP32-S3-Zero + DEPG0420 4.2\" e-paper (v1 wiring, no home-network tunnel)",
     "usb": ["303a:1001"]
   },
@@ -18,6 +19,7 @@
     "sdk_board": "c3-supermini-gdew029t5d",
     "group": "Nologo ESP32-C3 Super Mini Plus (v1 接線)",
     "panel": "WFT0290CZ10 2.9\" 黑白",
+    "panel_key": "wft0290cz10-bw",
     "name": "Nologo ESP32-C3 Super Mini Plus + WFT0290CZ10 2.9\" e-paper (v1 wiring, no home-network tunnel)",
     "usb": ["303a:1001"]
   },
@@ -26,6 +28,7 @@
     "sdk_board": "c3-supermini-gdew029t5d-gray4",
     "group": "Nologo ESP32-C3 Super Mini Plus (v1 接線)",
     "panel": "WFT0290CZ10 2.9\" 4 階灰階",
+    "panel_key": "wft0290cz10-gray4",
     "name": "Nologo ESP32-C3 Super Mini Plus + WFT0290CZ10 2.9\" 4-gray e-paper (v1 wiring, no home-network tunnel)",
     "usb": ["303a:1001"]
   },
@@ -34,6 +37,7 @@
     "sdk_board": "c3-supermini-gdeh029a1",
     "group": "Nologo ESP32-C3 Super Mini Plus (v1 接線)",
     "panel": "E029A01 2.9\" 黑白",
+    "panel_key": "e029a01-bw",
     "name": "Nologo ESP32-C3 Super Mini Plus + E029A01 2.9\" e-paper (SSD1608, v1 wiring, no home-network tunnel)",
     "usb": ["303a:1001"]
   }
