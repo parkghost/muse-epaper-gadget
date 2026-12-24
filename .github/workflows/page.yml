@@ -1,0 +1,73 @@
+# Deploys the install pages with the firmware of the latest release. Builds no
+# firmware. To go back to an older one, mark its release as the latest and run
+# this workflow.
+name: Page
+
+on:
+  push:
+    branches: [main]
+    paths: &page
+      - page/**
+      - pages.json
+      - boards.json
+      - tools/**
+      - .github/workflows/page.yml
+  pull_request:
+    paths: *page
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # The github-pages environment takes deploys from main only, and the pages
+  # are main's, not those of the release's tag.
+  redeploy:
+    name: Deploy the new release
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run page.yml --ref main
+
+  assemble:
+    name: Assemble the pages
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Fetch the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: tools/build.sh --fetch
+      - run: tools/build.sh --assemble
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    name: Deploy the pages
+    needs: assemble
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

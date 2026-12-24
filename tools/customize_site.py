@@ -1,6 +1,6 @@
 """Turn the SDK's web flasher, copied into SITE_DIR, into this project's page.
 
-Usage: customize_site.py SITE_DIR SDK_REPO_URL [PAGE]
+Usage: customize_site.py SITE_DIR SDK_REPO_URL RELEASE [PAGE]
 
 Adds page/head.html (the theme) to <head>, page/before.html (navigation,
 introduction, hardware) above the flasher and page/after.html (setup, FAQ,
@@ -13,9 +13,11 @@ visitors choose no board. Without it, the result is the entry page, which
 only links to those pages. In the fragments, text between
 "<!--@ TAG... -->" and "<!--@ end -->" is kept only on pages with one of the
 tags: "all" is the entry page, and a device's page has its path. Blocks
-can nest.
+can nest. "{{RELEASE}}" becomes the firmware's version, RELEASE, with a link
+to its release notes.
 """
 
+import html
 import json
 import re
 import sys
@@ -23,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "page"
+RELEASES = "https://github.com/parkghost/muse-epaper-gadget/releases/tag/"
 
 TITLE = "Muse e-Paper Gadget · 電子紙 Muse 小裝置"
 LEDE_EN = (
@@ -71,6 +74,14 @@ def fragment(name, tags):
     return "".join(kept) + text[at:]
 
 
+def release_link(version):
+    """The version, linked if it is a release's: a build between releases
+    ("1.0.0+g51b32769") has no notes to link."""
+    if re.fullmatch(r"\d+\.\d+\.\d+", version):
+        return f'<a href="{RELEASES}{version}">{version}</a>'
+    return html.escape(version)
+
+
 def retitle(i18n, title_en, title_ja):
     edit(i18n, '"page.title": "Muse Gadget Web Flasher",', f'"page.title": {js_string(title_en)},')
     edit(i18n, '"page.title": "Muse Gadget Webフラッシャー",', f'"page.title": {js_string(title_ja)},')
@@ -117,12 +128,12 @@ def entry_page(index):
 
 
 def main():
-    site, sdk_url = Path(sys.argv[1]), sys.argv[2]
-    if len(sys.argv) < 4:
+    site, sdk_url, release = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+    if len(sys.argv) < 5:
         entry_page(site / "index.html")
         return
     pages = json.loads((ROOT / "pages.json").read_text(encoding="utf-8"))
-    page = next(p for p in pages if p["path"] == sys.argv[3])
+    page = next(p for p in pages if p["path"] == sys.argv[4])
     tags = {page["path"]}
     titles = tuple(f"Muse e-Paper Gadget · {page['title'][lang]}" for lang in ("zh-Hant", "en", "ja"))
     # The page's scripts read boards.json next to it, so this page can
@@ -137,11 +148,11 @@ def main():
 
     index = site / "index.html"
     head = fragment("head.html", tags)
-    before = fragment("before.html", tags)
+    before = fragment("before.html", tags).replace("{{RELEASE}}", release_link(release))
     after = fragment("after.html", tags)
     # The flasher's scripts find their elements by id: a fragment reusing one
     # (as id="install" once did) would take its place without any error.
-    ids = lambda html: set(re.findall(r'\bid="([^"]+)"', html))
+    ids = lambda text: set(re.findall(r'\bid="([^"]+)"', text))
     clash = ids(before + after) & ids((site / "index.html").read_text(encoding="utf-8"))
     if clash:
         sys.exit(f"page fragments reuse the flasher's ids: {sorted(clash)}")

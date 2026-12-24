@@ -139,7 +139,7 @@ python -m esptool --chip esp32c3 -b 460800 write-flash @flash_args
 
 ## 開發
 
-韌體原始碼在 `sdk/` submodule（ESP-IDF v6.0.3）。`tools/build.sh` 會建置 `boards.json` 列出的板子，再用 SDK 內附的 web flasher 組出 `site/`：入口頁，加上 `pages.json` 列出的各裝置安裝頁：
+韌體原始碼在 `sdk/` submodule（ESP-IDF v6.0.3）。`tools/build.sh` 會建置 `boards.json` 列出的板子，把韌體和 SDK 內附的 web flasher 打包成 `dist/installer.zip`，再組出 `site/`：入口頁，加上 `pages.json` 列出的各裝置安裝頁：
 
 ```sh
 git clone --recurse-submodules https://github.com/parkghost/muse-epaper-gadget.git
@@ -156,7 +156,28 @@ docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/project -w /project e
 
 安裝頁網址是 `<pages.json 的 path>/?panel=<boards.json 的 panel_key>`。`panel_key` 用面板型號加色彩模式命名；沒帶 `?panel=` 而該頁有多種面板時，會顯示面板選單。這些網址會做成短址發給使用者，發佈後請勿改名。新增面板時，在 `boards.json` 加一筆，把 `board` 加進 `pages.json` 對應的頁面，並在 `page/before.html` 的入口頁卡片加上連結。
 
-推送到 `main` 時，GitHub Actions 會以 matrix 並行建置 `boards.json` 的所有板子，並由輕量 job 組出並部署網頁；發佈 release 時會把燒錄檔 zip 附加到該 release。
+只改網頁時不用建置韌體，直接用最新 release 的韌體組出 `site/`（需要 [gh](https://cli.github.com/)）：
+
+```sh
+tools/build.sh --fetch      # 下載最新 release 的 installer.zip；加上版本號可指定 release，包含草稿
+tools/build.sh --assemble
+python3 -m http.server -d site 8000   # http://localhost:8000/ 也能用 USB 安裝
+```
+
+### 發佈
+
+網頁和韌體分開發佈，安裝頁一律使用標示為 Latest 的 release：
+
+- **網頁**：推送 `page/`、`pages.json`、`boards.json` 或 `tools/` 到 `main`，`page.yml` 會用最新 release 的韌體組出網頁並部署，不建置韌體。
+- **韌體**：推送 `sdk`、`boards.json` 或 `config/` 到 `main`，`firmware.yml` 只會建置並保留 artifact，使用者不會裝到。要給使用者時才發佈 release：
+
+  1. 推送版本 tag（`X.Y.Z`，不加 `v`）：`git tag 1.1.0 && git push origin 1.1.0`。CI 會建置韌體，附在草稿 release 上。
+  2. 用上面的 `--fetch 1.1.0` 和 `--assemble` 在本地打開安裝頁，實機測試草稿裡的韌體。
+  3. 寫好 release notes 再發佈，網頁會自動換成新韌體：`gh release edit 1.1.0 --draft=false --latest --notes-file notes.md`。
+
+- **退回舊版**：把舊的 release 標為 Latest，再重新部署網頁：`gh release edit 1.0.0 --latest && gh workflow run page.yml`。
+
+在 `boards.json` 和 `pages.json` 新增面板後，要等含有該面板韌體的 release 發佈，網頁才能部署；在那之前 `page.yml` 會失敗，線上的網頁維持不變。
 
 ## 授權
 
