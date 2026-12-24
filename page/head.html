@@ -100,6 +100,9 @@
     .pin.gpio { background: var(--violet-soft); color: #5B3FB0; }
 
     /* The flasher itself. */
+    /* The flasher's flash backup: restoring one takes other tools, and a release's
+       firmware can be installed again from here. */
+    #backup-panel { display: none; }
     .board-fixed { margin: 0; font-weight: 600; }
     .install-band { padding: 72px 0 32px; }
     .install-head { max-width: 40rem; margin: 0 auto 28px; padding: 0 1rem; text-align: center; }
