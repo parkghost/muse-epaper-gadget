@@ -89,6 +89,18 @@
 
 ## 安裝
 
+**安裝前準備**
+
+- 桌機或筆電，瀏覽器用 Chrome 或 Edge（手機和平板無法安裝）。
+- 能傳資料的 USB-C 線，只能充電的線無法安裝。
+- Muse 帳號，用來取得 SDK token。
+- 裝好並登入 Muse app 的手機，藍牙要打開。
+- 2.4 GHz Wi-Fi 的名稱和密碼（這些板子不支援 5 GHz）。
+
+只是更新韌體的話，準備電腦和 USB 線就好。
+
+**步驟**
+
 1. 到 [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens)（Account > SDK tokens）取得你的 SDK token。
 2. 用桌機的 Chrome 或 Edge 從上方表格打開你的裝置的安裝頁，以 USB 接上板子。找不到裝置時，按住 **BOOT** 再插上 USB。
 3. 填入 SDK token，確認頁面顯示的裝置與面板正確（支援 home-network tunnel 的板子會出現勾選框），按 **連接並安裝**。完成後網頁會寫入 token 並重開機。

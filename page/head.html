@@ -105,6 +105,14 @@
     .install-head { max-width: 40rem; margin: 0 auto 28px; padding: 0 1rem; text-align: center; }
     .install-head p { color: var(--muted); margin: 0; font-size: 17px; }
     .install-head .erase-tip { margin-top: 12px; font-size: 15px; }
+    .prep { box-sizing: border-box; max-width: 38rem; margin: 0 auto 28px; background: var(--card); border-radius: var(--radius); padding: 1.5rem 1.75rem; box-shadow: var(--shadow); }
+    .prep h3 { font-size: 18px; margin: 0 0 6px; }
+    .prep ul { list-style: none; margin: 0; padding: 0; }
+    .prep li { display: grid; grid-template-columns: 7.5em 1fr; gap: 2px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+    .prep li span, .prep > p { color: var(--muted); }
+    .prep > p { margin: 14px 0 0; font-size: 15px; }
+    @media (max-width: 640px) { .prep { margin-inline: 1rem; } }
+    @media (max-width: 480px) { .prep li { grid-template-columns: 1fr; } }
     main { max-width: 40rem; padding: 0 1rem 1rem; }
     .page-head { justify-content: flex-end; margin-bottom: 0.75rem; }
     .page-head h1 { display: none; }
