@@ -13,8 +13,7 @@ visitors choose no board. Without it, the result is the entry page, which
 only links to those pages. In the fragments, text between
 "<!--@ TAG... -->" and "<!--@ end -->" is kept only on pages with one of the
 tags: "all" is the entry page, and a device's page has its path. Blocks
-can nest. "{{RELEASE}}" becomes the firmware's version, RELEASE, with a link
-to its release notes.
+can nest. "{{RELEASE}}" becomes the firmware's version, RELEASE.
 """
 
 import html
@@ -25,7 +24,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "page"
-RELEASES = "https://github.com/parkghost/muse-epaper-gadget/releases/tag/"
 
 TITLE = "Muse e-Paper Gadget · 電子紙 Muse 小裝置"
 LEDE_EN = (
@@ -72,14 +70,6 @@ def fragment(name, tags):
     if open_blocks:
         sys.exit(f"{name}: a block has no <!--@ end -->")
     return "".join(kept) + text[at:]
-
-
-def release_link(version):
-    """The version, linked if it is a release's: a build between releases
-    ("1.0.0+g51b32769") has no notes to link."""
-    if re.fullmatch(r"\d+\.\d+\.\d+", version):
-        return f'<a href="{RELEASES}{version}">{version}</a>'
-    return html.escape(version)
 
 
 def retitle(i18n, title_en, title_ja):
@@ -148,8 +138,8 @@ def main():
 
     index = site / "index.html"
     head = fragment("head.html", tags)
-    before = fragment("before.html", tags).replace("{{RELEASE}}", release_link(release))
-    after = fragment("after.html", tags)
+    before = fragment("before.html", tags)
+    after = fragment("after.html", tags).replace("{{RELEASE}}", html.escape(release))
     # The flasher's scripts find their elements by id: a fragment reusing one
     # (as id="install" once did) would take its place without any error.
     ids = lambda text: set(re.findall(r'\bid="([^"]+)"', text))
