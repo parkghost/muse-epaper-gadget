@@ -106,10 +106,12 @@ build_boards() {
         rm -rf "$INSTALLER/firmware/$board"
         python3 "$SDK/web-flasher/make_manifest.py" "$build" "$INSTALLER/firmware/$board" "Muse Gadget ($name)"
         # The same images for esptool, with the offsets to flash them at.
+        # flash_args lists them, "OFFSET FILE" a line after the options: boards
+        # with two app slots have ota_data_initial.bin too.
         (cd "$build" && python3 -c 'import sys, zipfile
+images = [line.split()[1] for line in open("flash_args") if line.startswith("0x")]
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
-    for f in sys.argv[2:]: z.write(f)' "$DIST/$board.zip" flash_args bootloader/bootloader.bin \
-            partition_table/partition-table.bin phy_init_data.bin muse-gadget.bin)
+    for f in ["flash_args", *images]: z.write(f)' "$DIST/$board.zip")
     done < <(python3 -c 'import json, sys
 for b in json.load(open(sys.argv[1])):
     print(b["board"], b.get("sdk_board", b["board"]), b.get("fragment", ""), b["name"], sep="|")' "$ROOT/boards.json")
