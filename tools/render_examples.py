@@ -24,10 +24,11 @@ BLACK, WHITE, RED = 0, 1, 2
 SHOW = [18, 18, 20, 244, 243, 238, 200, 32, 42]
 
 PHOTOS = {
-    "fuji": "Red_Fuji_southern_wind_clear_morning.jpg",
-    "wave": "Tsunami_by_hokusai_19th_century.jpg",
+    # Public domain: Cassiopeia sweet, Wikimedia Commons.
+    "puyuma": "TRA_TEMU2000_Puyuma_Sandiaoling_20160623-2.jpg",
     "earthrise": "NASA-Apollo8-Dec24-Earthrise.jpg",
 }
+EARTH = (0.57, 0.52)   # where the Earth is in the photo
 FONTS = {
     "serif": "NotoSerifCJKtc-Black.otf",
     "black": "NotoSansCJKtc-Black.otf",
@@ -113,6 +114,45 @@ def cloud(draw, x, y, s, fill):
     for dx, dy, r in [(0, 0, 1.0), (0.9, -0.35, 1.2), (1.9, 0, 0.95), (0.95, 0.25, 1.0)]:
         cx, cy, rr = x + dx * s, y + dy * s, r * s
         draw.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=fill)
+
+
+def flat(w, h, bg, paint):
+    """A flat illustration: paint(d, k) draws at k times the size, then it is shrunk.
+
+    Areas in a ink colour come out as solid ink.
+    """
+    k = 4
+    img = bg.resize((w * k, h * k)) if isinstance(bg, Image.Image) else Image.new("RGB", (w * k, h * k), bg)
+    paint(ImageDraw.Draw(img), k)
+    return img.resize((w, h), Image.Resampling.LANCZOS)
+
+
+def snow_hills(d, k):
+    """Snowy hills with firs, on a scene 400 wide and 300 high."""
+    for pts, grey in (([(0, 170), (90, 110), (170, 160), (270, 90), (400, 165)], 205), ([(0, 215), (130, 180), (260, 220), (400, 185)], 240)):
+        d.polygon([(x * k, y * k) for x, y in [*pts, (400, 300), (0, 300)]], fill=(grey,) * 3)
+    for x, y, s in ((36, 238, 40), (78, 262, 58), (330, 232, 44), (366, 270, 66), (290, 256, 34)):
+        for i in range(3):
+            top, half = y - s + i * s * 0.26, s * (0.18 + i * 0.09)
+            d.polygon([(x * k, top * k), ((x - half) * k, (top + s * 0.42) * k), ((x + half) * k, (top + s * 0.42) * k)], fill=(20, 20, 24))
+
+
+def snow_peak(d, k):
+    """A news thumbnail, 104x68: fresh snow on a peak, a red sun behind it."""
+    d.ellipse([70 * k, 8 * k, 92 * k, 30 * k], fill=(255, 0, 0))
+    d.polygon([(x * k, y * k) for x, y in [(0, 68), (52, 12), (104, 68)]], fill=(70, 70, 76))
+    d.polygon([(x * k, y * k) for x, y in [(52, 12), (76, 38), (66, 35), (59, 44), (50, 35), (42, 45), (36, 36), (28, 38)]], fill=(255, 255, 255))
+    d.polygon([(x * k, y * k) for x, y in [(0, 68), (0, 58), (34, 52), (70, 60), (104, 52), (104, 68)]], fill=(255, 255, 255))
+
+
+def rough_sea(d, k):
+    """A news thumbnail, 104x68: a swell and a red-hulled boat."""
+    d.polygon([(x * k, y * k) for x, y in [(34, 32), (74, 28), (68, 42), (42, 44)]], fill=(255, 0, 0))
+    d.polygon([(x * k, y * k) for x, y in [(46, 30), (45, 18), (58, 16), (60, 28)]], fill=(255, 255, 255))
+    for row, grey in enumerate((150, 80, 0)):
+        crest = [(x, 42 + row * 9 + 4 * math.sin(x / 9 + row * 2)) for x in range(0, 105)]
+        d.polygon([(x * k, y * k) for x, y in [*crest, (104, 68), (0, 68)]], fill=(grey,) * 3)
+        d.line([(x * k, y * k) for x, y in crest], fill=(255, 255, 255), width=2 * k)
 
 
 def cold_snap(w, h):
@@ -243,15 +283,13 @@ def news(photos):
     c.text((162, 30), "三則", "bold", 14, WHITE, "mm")
     c.d.rectangle([16, 54, 384, 56], fill=BLACK)
     items = [
-        ("fuji", (0.62, 0.45), 1.6, "富士山迎來今冬初雪", "山頂積雪清晨轉為紅色"),
-        ("wave", (0.35, 0.45), 1.5, "東北季風增強 沿海浪大", "北部海邊注意長浪"),
-        ("earthrise", (0.55, 0.45), 2.6, "新一代月球任務公布時程", "預計明年秋季發射"),
+        (flat(104, 68, (190, 190, 196), snow_peak), "合歡山迎來今冬初雪", "清晨山頂一片雪白"),
+        (flat(104, 68, (170, 170, 178), rough_sea), "東北季風增強 沿海浪大", "北部海邊注意長浪"),
+        (fit(photos["earthrise"], 104, 68, EARTH, 2.6), "新一代月球任務公布時程", "預計明年秋季發射"),
     ]
-    for i, (key, focus, zoom, title, sub) in enumerate(items):
+    for i, (thumb, title, sub) in enumerate(items):
         y = 66 + i * 78
-        thumb = fit(photos[key], 104, 68, focus, zoom)
-        thumb = ImageEnhance.Color(thumb).enhance(1.3)
-        c.paste(thumb, (16, y))
+        c.paste(ImageEnhance.Color(thumb).enhance(1.3), (16, y))
         c.d.rectangle([15, y - 1, 120, y + 68], outline=BLACK)
         c.text((134, y + 4), title, "black", 18)
         c.text((134, y + 36), sub, "regular", 14)
@@ -309,10 +347,9 @@ def countdown(photos):
 
 
 def calendar(photos):
-    """A month view over a faded print: the art fades to sparse dots behind the grid."""
-    art = fit(photos["wave"], W, H, (0.5, 0.5), 1.0).convert("L")
-    art = ImageEnhance.Contrast(art).enhance(1.4)
-    a = 255 - (255 - np.asarray(art, float)) * 0.2   # fade toward paper white
+    """A month view over a faded snow scene: sparse dots behind the grid."""
+    art = flat(W, H, vgrad(W, H, [(0, (255, 255, 255)), (1, (255, 255, 255))]), snow_hills).convert("L")
+    a = 255 - (255 - np.asarray(art, float)) * 0.3   # fade toward paper white
     c = Card()
     c.paste(Image.fromarray(a.astype(np.uint8)).convert("RGB"))
     c.d.rectangle([0, 0, W, 44], fill=RED)
@@ -338,16 +375,30 @@ def calendar(photos):
     c.save("calendar")
 
 
-def gallery(photos):
-    for name, focus, zoom, boost in [("fuji", (0.5, 0.5), 1.0, 1.25), ("wave", (0.5, 0.5), 1.0, 1.0)]:
-        img = ImageEnhance.Color(fit(photos[name], W, H, focus, zoom)).enhance(boost)
-        c = Card()
-        c.paste(img)
-        c.save(name)
+def train(photos):
+    """A Puyuma express leaving a tunnel: a photo that is already black, white and red."""
+    a = np.asarray(fit(photos["puyuma"], W, H, (0.64, 0.51), 1.2), float)
+    light = a.mean(2, keepdims=True)
+    # The livery's red is lighter than the ink: take red areas to it, the rest to grey.
+    red = np.clip((a[..., :1] - a[..., 1:].max(2, keepdims=True) - 25) / 45, 0, 1)
+    grey = np.clip((light - 58) * 1.85, 0, 255)
+    ink = np.array([255.0, 0, 0]) * np.clip(light / 80, 0.45, 1)
+    c = Card()
+    c.paste(Image.fromarray((grey * (1 - red) + ink * red).clip(0, 255).astype(np.uint8)))
+    c.d.rectangle([0, 268, W, H], fill=BLACK)
+    c.text((14, 284), "普悠瑪號", "black", 20, WHITE, "lm")
+    c.text((386, 284), "宜蘭線 · 三貂嶺", "bold", 16, WHITE, "rm")
+    c.save("train")
+
+
+def earthrise(photos):
+    c = Card()
+    c.paste(ImageEnhance.Contrast(fit(photos["earthrise"], W, H, (0.54, 0.68), 1.6)).enhance(1.15))
+    c.save("earthrise")
 
 
 if __name__ == "__main__":
     OUT, PHOTO_DIR, FONT_DIR = sys.argv[1:4]
     photos = {k: Image.open(f"{PHOTO_DIR}/{v}") for k, v in PHOTOS.items()}
-    for make in (headline, weather, stocks, news, morning, countdown, calendar, gallery):
+    for make in (headline, weather, stocks, news, morning, countdown, calendar, train, earthrise):
         make(photos)

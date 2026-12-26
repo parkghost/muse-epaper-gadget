@@ -28,11 +28,13 @@ PAGE = ROOT / "page"
 TITLE = "Muse e-Paper Gadget · 電子紙 Muse 小裝置"
 LEDE_EN = (
     "Install the open source Muse Gadget firmware on a Waveshare ESP32-S3-Zero "
-    "(DEPG0420 4.2-inch BWR e-paper) or Nologo ESP32-C3 Super Mini Plus (WFT0290CZ10 / E029A01 "
+    "(DEPG0420 4.2-inch BWR e-paper), Waveshare ESP32-S3-PhotoPainter (7.3-inch Spectra 6 e-paper) "
+    "or Nologo ESP32-C3 Super Mini Plus (WFT0290CZ10 / E029A01 "
     "2.9-inch e-paper). An unofficial community build, not made or supported by Meta."
 )
 LEDE_JA = (
-    "Waveshare ESP32-S3-Zero（DEPG0420 4.2インチ 3色電子ペーパー）または "
+    "Waveshare ESP32-S3-Zero（DEPG0420 4.2インチ 3色電子ペーパー）、"
+    "Waveshare ESP32-S3-PhotoPainter（7.3インチ 6色電子ペーパー）または "
     "Nologo ESP32-C3 Super Mini Plus（WFT0290CZ10 / E029A01 2.9インチ 電子ペーパー）に、"
     "オープンソースの Muse Gadget ファームウェアを書き込みます。"
     "Meta によるものではない非公式のコミュニティビルドです。"

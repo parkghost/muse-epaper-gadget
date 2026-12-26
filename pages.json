@@ -12,6 +12,18 @@
     ]
   },
   {
+    "path": "epd73",
+    "title": {
+      "zh-Hant": "7.3″ 六色電子紙",
+      "en": "7.3″ six-colour e-paper",
+      "ja": "7.3″ 6色電子ペーパー"
+    },
+    "boards": [
+      "waveshare-s3-photopainter",
+      "waveshare-s3-photopainter-tunnel"
+    ]
+  },
+  {
     "path": "epd29",
     "title": {
       "zh-Hant": "2.9″ 黑白／灰階電子紙",

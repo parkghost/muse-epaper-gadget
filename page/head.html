@@ -1,5 +1,5 @@
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <meta name="description" content="<!--@ all -->把 Waveshare ESP32-S3-Zero（4.2 吋黑白紅三色電子紙）或 Nologo ESP32-C3 Super Mini Plus（2.9 吋黑白電子紙）變成 Muse Gadget<!--@ end --><!--@ epd42 -->把 Waveshare ESP32-S3-Zero（4.2 吋黑白紅三色電子紙）變成 Muse Gadget<!--@ end --><!--@ epd29 -->把 Nologo ESP32-C3 Super Mini Plus（2.9 吋黑白／灰階電子紙）變成 Muse Gadget<!--@ end -->：顯示狀態，也能顯示 Muse 傳來的圖片。用瀏覽器直接安裝。">
+  <meta name="description" content="<!--@ all -->把 Waveshare ESP32-S3-Zero（4.2 吋黑白紅三色電子紙）、ESP32-S3-PhotoPainter（7.3 吋六色電子紙）或 Nologo ESP32-C3 Super Mini Plus（2.9 吋黑白電子紙）變成 Muse Gadget<!--@ end --><!--@ epd73 -->把 Waveshare ESP32-S3-PhotoPainter（7.3 吋六色電子紙）變成 Muse Gadget<!--@ end --><!--@ epd42 -->把 Waveshare ESP32-S3-Zero（4.2 吋黑白紅三色電子紙）變成 Muse Gadget<!--@ end --><!--@ epd29 -->把 Nologo ESP32-C3 Super Mini Plus（2.9 吋黑白／灰階電子紙）變成 Muse Gadget<!--@ end -->：顯示狀態，也能顯示 Muse 傳來的圖片。用瀏覽器直接安裝。">
   <style>
     /* A soft, rounded look in the spirit of the Muse app, over the web
        flasher's own variables. Light only. */
@@ -75,6 +75,8 @@
     .panel-links { display: flex; flex-wrap: wrap; gap: 8px; }
     .panel-links .btn { font-size: 14.5px; padding: 13px 18px; }
     .epd-img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    /* Shown smaller than they are: skipping pixels would leave patterns in the dither. */
+    .case img[src*="epd73-"], .epd-img[src*="epd73-"] { image-rendering: auto; }
     .credit { margin: 22px 0 0; font-size: 13px; color: var(--muted, #6E6E78); }
     .case figcaption { padding: 0 8px; }
     .case h3 { margin: 0 0 8px; font-size: 17px; }

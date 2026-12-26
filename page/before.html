@@ -12,7 +12,7 @@
           <a class="opt" href="#features">特色</a>
           <a class="cta" href="#devices">裝置</a>
 <!--@ end -->
-<!--@ epd42 epd29 -->
+<!--@ epd42 epd29 epd73 -->
           <a class="opt" href="#features">特色</a>
           <a class="opt" href="#cases">用法</a>
           <a class="opt" href="#hardware">硬體</a>
@@ -27,27 +27,30 @@
     <header class="hero" id="top">
       <div class="wrap hero-inner<!--@ all --> solo<!--@ end -->">
         <div>
-          <p class="eyebrow">Muse Gadget · <!--@ all -->4.2″ 三色 / 2.9″ 黑白電子紙<!--@ end --><!--@ epd42 -->4.2″ 黑白紅三色電子紙<!--@ end --><!--@ epd29 -->2.9″ 黑白／4 階灰階電子紙<!--@ end --></p>
+          <p class="eyebrow">Muse Gadget · <!--@ all -->7.3″ 六色 / 4.2″ 三色 / 2.9″ 黑白電子紙<!--@ end --><!--@ epd42 -->4.2″ 黑白紅三色電子紙<!--@ end --><!--@ epd73 -->7.3″ 六色電子紙<!--@ end --><!--@ epd29 -->2.9″ 黑白／4 階灰階電子紙<!--@ end --></p>
           <h1>讓 Muse 把畫面<br>傳到你的電子紙</h1>
-          <p class="lede-zh"><!--@ all -->支援 4.2 吋黑白紅三色與 2.9 吋黑白／4 階灰階電子紙。<!--@ end -->天氣、股票、新聞、行程、時鐘，跟 Muse 說一聲就畫到紙上，也能排程每天自動更新，斷電也不會消失。</p>
+          <p class="lede-zh"><!--@ all -->支援 7.3 吋六色、4.2 吋黑白紅三色與 2.9 吋黑白／4 階灰階電子紙。<!--@ end -->天氣、股票、新聞、行程、時鐘，跟 Muse 說一聲就畫到紙上，也能排程每天自動更新，斷電也不會消失。</p>
           <div class="btn-row">
-            <!--@ all --><a class="btn btn-primary" href="#devices">選擇你的裝置<!--@ end --><!--@ epd42 epd29 --><a class="btn btn-primary" href="#install-guide">開始安裝<!--@ end -->
+            <!--@ all --><a class="btn btn-primary" href="#devices">選擇你的裝置<!--@ end --><!--@ epd42 epd29 epd73 --><a class="btn btn-primary" href="#install-guide">開始安裝<!--@ end -->
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-ghost" href="https://github.com/parkghost/muse-epaper-gadget">GitHub</a>
           </div>
         </div>
 
-<!--@ epd42 epd29 -->
+<!--@ epd42 epd29 epd73 -->
         <div class="demo" aria-label="使用情境示意">
           <div class="chat">
-            <div class="bubble me"><!--@ epd42 -->每天早上 7 點，把頭條新聞、天氣、台股和我今天的行程整理成一頁放到電子紙上<!--@ end --><!--@ epd29 -->每天早上 7 點，把今天台北的天氣做成小卡片放到電子紙上<!--@ end --></div>
+            <div class="bubble me"><!--@ epd42 -->每天早上 7 點，把頭條新聞、天氣、台股和我今天的行程整理成一頁放到電子紙上<!--@ end --><!--@ epd73 -->每天早上 7 點，把全家今天的行程、天氣、晚餐和提醒整理成一頁放到電子紙上<!--@ end --><!--@ epd29 -->每天早上 7 點，把今天台北的天氣做成小卡片放到電子紙上<!--@ end --></div>
             <div class="bubble muse">好的，每天 07:00 整理好就傳過去。</div>
           </div>
           <div class="device">
             <div class="device-bezel">
 <!--@ epd42 -->
               <img class="epd-img" src="img/headline.png" width="400" height="300" alt="電子紙顯示今日頭條：冷氣團今晚到，附雪山插圖（示意）">
+<!--@ end -->
+<!--@ epd73 -->
+              <img class="epd-img" src="img/epd73-family-small.webp" srcset="img/epd73-family.png 2x" width="800" height="480" alt="7.3 吋六色電子紙顯示全家今天的行程、天氣、晚餐與提醒（示意）">
 <!--@ end -->
 <!--@ epd29 -->
               <img class="epd-img" src="img/epd29-weather.png" width="296" height="128" alt="2.9 吋電子紙顯示精簡天氣卡片（示意）">
@@ -66,6 +69,16 @@
         <h2 class="sec">你的電子紙是哪一種？</h2>
         <p class="sec-lede">每種裝置有自己的頁面，包含安裝、配對與接線說明。已經安裝過的話，更新韌體、更換 Wi-Fi 或重新配對也在同一頁。</p>
         <div class="cases">
+          <article class="case device-card">
+            <div class="shot"><img src="img/epd73-painting-small.webp" srcset="img/epd73-painting.png 2x" width="800" height="480" alt="7.3 吋六色電子紙顯示梵谷《麥田與絲柏》（示意）"></div>
+            <div>
+              <h3>7.3″ 六色</h3>
+              <p>800×480 · Waveshare ESP32-S3-PhotoPainter</p>
+              <div class="panel-links">
+                <a class="btn btn-primary" href="epd73/?panel=photopainter-e6">PhotoPainter 六色</a>
+              </div>
+            </div>
+          </article>
           <article class="case device-card">
             <div class="shot"><img src="img/headline.png" width="400" height="300" alt="4.2 吋三色電子紙顯示今日頭條（示意）"></div>
             <div>
@@ -94,7 +107,7 @@
 <!--@ end -->
     <section class="band alt" id="features">
       <div class="wrap">
-        <p class="sec-num"><!--@ epd42 epd29 -->01 · <!--@ end -->特色</p>
+        <p class="sec-num"><!--@ epd42 epd29 epd73 -->01 · <!--@ end -->特色</p>
         <h2 class="sec">安安靜靜待著，需要時才換畫面</h2>
         <p class="sec-lede">它是 Muse 的一個小裝置：連上之後，Muse 就能把要給你看的東西畫到紙上。</p>
         <div class="features">
@@ -104,9 +117,9 @@
             <p>請 Muse 傳行程、提醒、天氣或任何圖片，畫面就會出現在電子紙上。</p>
           </div>
           <div class="feature">
-            <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5" fill="#121214"/><!--@ all epd42 --><circle cx="15.5" cy="12" r="5" fill="#C8202A" fill-opacity=".9"/><!--@ end --><!--@ epd29 --><circle cx="15.5" cy="12" r="5" fill="#A0A0A8" fill-opacity=".9"/><!--@ end --></svg></span>
-            <h3><!--@ all -->三色與黑白電子紙<!--@ end --><!--@ epd42 -->黑白紅三色電子紙<!--@ end --><!--@ epd29 -->黑白／灰階電子紙<!--@ end --></h3>
-            <p><!--@ all -->支援 4.2″ 400×300 黑白紅三色與 2.9″ 296×128 黑白雙色。<!--@ end --><!--@ epd42 -->4.2″ 400×300，黑、白、紅三色。<!--@ end --><!--@ epd29 -->2.9″ 296×128，黑白或 4 階灰階（依面板韌體）。<!--@ end -->照片會自動抖動，文字、圖表和插畫最清楚。</p>
+            <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5" fill="#121214"/><!--@ all epd42 --><circle cx="15.5" cy="12" r="5" fill="#C8202A" fill-opacity=".9"/><!--@ end --><!--@ epd73 --><circle cx="15.5" cy="12" r="5" fill="#2A62A8" fill-opacity=".9"/><!--@ end --><!--@ epd29 --><circle cx="15.5" cy="12" r="5" fill="#A0A0A8" fill-opacity=".9"/><!--@ end --></svg></span>
+            <h3><!--@ all -->六色、三色與黑白電子紙<!--@ end --><!--@ epd73 -->六色電子紙<!--@ end --><!--@ epd42 -->黑白紅三色電子紙<!--@ end --><!--@ epd29 -->黑白／灰階電子紙<!--@ end --></h3>
+            <p><!--@ all -->支援 7.3″ 800×480 六色、4.2″ 400×300 黑白紅三色與 2.9″ 296×128 黑白雙色。<!--@ end --><!--@ epd73 -->7.3″ 800×480，黑、白、黃、紅、藍、綠六色。<!--@ end --><!--@ epd42 -->4.2″ 400×300，黑、白、紅三色。<!--@ end --><!--@ epd29 -->2.9″ 296×128，黑白或 4 階灰階（依面板韌體）。<!--@ end -->照片會自動抖動，文字、圖表和插畫最清楚。</p>
           </div>
           <div class="feature">
             <span class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -117,12 +130,12 @@
       </div>
     </section>
 
-<!--@ epd42 epd29 -->
+<!--@ epd42 epd29 epd73 -->
     <section class="band" id="cases">
       <div class="wrap">
         <p class="sec-num">02 · 用法</p>
         <h2 class="sec">跟 Muse 說一聲，紙上就換好</h2>
-        <p class="sec-lede"><!--@ epd42 -->400×300 的三色畫面適合新聞、股票與插畫。<!--@ end --><!--@ epd29 -->296×128 的畫面適合放在桌面的時鐘、天氣、待辦與環境數據。<!--@ end -->說一次是即時更新，說「每天」「每小時」就會照排程自動更新。</p>
+        <p class="sec-lede"><!--@ epd42 -->400×300 的三色畫面適合新聞、股票與插畫。<!--@ end --><!--@ epd73 -->800×480 的六色畫面適合照片、畫作與一整頁的資訊。<!--@ end --><!--@ epd29 -->296×128 的畫面適合放在桌面的時鐘、天氣、待辦與環境數據。<!--@ end -->說一次是即時更新，說「每天」「每小時」就會照排程自動更新。</p>
 <!--@ epd42 -->
         <div class="cases">
           <figure class="case">
@@ -142,20 +155,56 @@
             <figcaption><h3>早安摘要</h3><p class="say">「每天早上 7 點，把今天的待辦放上去，配一張日出插圖」</p></figcaption>
           </figure>
           <figure class="case">
-            <img src="img/calendar.png" width="400" height="300" loading="lazy" alt="十二月月曆，背景是淡化的浮世繪海浪（示意）">
-            <figcaption><h3>行事曆</h3><p class="say">「把這個月的行事曆畫上去，背景用淡淡的浮世繪」</p></figcaption>
+            <img src="img/calendar.png" width="400" height="300" loading="lazy" alt="十二月月曆，背景是淡淡的雪景（示意）">
+            <figcaption><h3>行事曆</h3><p class="say">「把這個月的行事曆畫上去，背景用淡淡的雪景」</p></figcaption>
           </figure>
           <figure class="case">
             <img src="img/countdown.png" width="400" height="300" loading="lazy" alt="跨年倒數 12 天，背景是煙火（示意）">
             <figcaption><h3>倒數與提醒</h3><p class="say">「每天午夜更新跨年倒數，背景放煙火」</p></figcaption>
           </figure>
           <figure class="case">
-            <img src="img/fuji.png" width="400" height="300" loading="lazy" alt="葛飾北齋《凱風快晴》抖動成三色（示意）">
-            <figcaption><h3>畫作與插畫</h3><p class="say">「畫一張紅色富士山的浮世繪」</p></figcaption>
+            <img src="img/train.png" width="400" height="300" loading="lazy" alt="普悠瑪號亮著大燈駛出三貂嶺隧道，紅白車頭襯著黑色背景（示意）">
+            <figcaption><h3>火車</h3><p class="say">「每天換一張臺灣火車的照片，下面標上車名和地點」</p></figcaption>
           </figure>
           <figure class="case">
-            <img src="img/wave.png" width="400" height="300" loading="lazy" alt="葛飾北齋《神奈川沖浪裏》抖動成三色（示意）">
-            <figcaption><h3>照片與畫作</h3><p class="say">「把這張照片放到電子紙上」</p></figcaption>
+            <img src="img/earthrise.png" width="400" height="300" loading="lazy" alt="阿波羅 8 號拍攝的地出照片，地球從月球表面升起（示意）">
+            <figcaption><h3>照片</h3><p class="say">「把這張照片放到電子紙上」</p></figcaption>
+          </figure>
+        </div>
+<!--@ end -->
+<!--@ epd73 -->
+        <div class="cases">
+          <figure class="case">
+            <img src="img/epd73-painting-small.webp" srcset="img/epd73-painting.png 2x" width="800" height="480" loading="lazy" alt="梵谷《麥田與絲柏》抖動成六色，左下角有作品說明（示意）">
+            <figcaption><h3>每日名畫</h3><p class="say">「每天早上換一幅名畫，角落標上畫名、畫家和年份」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd73-family-small.webp" srcset="img/epd73-family.png 2x" width="800" height="480" loading="lazy" alt="全家今天的行程，每人一種顏色，加上天氣、晚餐與提醒（示意）">
+            <figcaption><h3>全家的早晨</h3><p class="say">「每天早上 7 點，把全家今天的行程、天氣、晚餐和提醒整理成一頁」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd73-space-small.webp" srcset="img/epd73-space.png 2x" width="800" height="480" loading="lazy" alt="韋伯太空望遠鏡拍攝的船底座星雲，下方有說明（示意）">
+            <figcaption><h3>照片</h3><p class="say">「每天晚上放一張太空照片，下面寫一行說明」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd73-weather-small.webp" srcset="img/epd73-weather.png 2x" width="800" height="480" loading="lazy" alt="台北週間天氣，紅線是高溫、藍線是低溫（示意）">
+            <figcaption><h3>天氣</h3><p class="say">「把台北這週的天氣畫上去，高低溫用紅藍兩條線」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd73-timetable-small.webp" srcset="img/epd73-timetable.png 2x" width="800" height="480" loading="lazy" alt="國小課表，每個科目一種顏色，今天用紅框標示（示意）">
+            <figcaption><h3>課表</h3><p class="say">「把這張課表重畫成彩色的，每科一個顏色，框出今天，提醒明天要帶的東西」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd73-calendar-small.webp" srcset="img/epd73-calendar.png 2x" width="800" height="480" loading="lazy" alt="十二月月曆，左側是彩色幾何圖形，行程以不同顏色標示（示意）">
+            <figcaption><h3>行事曆</h3><p class="say">「把這個月的行事曆畫上去，左邊配現代感的幾何圖案，行程用顏色分類」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd73-solar-term-small.webp" srcset="img/epd73-solar-term.png 2x" width="800" height="480" loading="lazy" alt="小寒節氣卡，雪夜裡一碗冒著熱氣的湯（示意）">
+            <figcaption><h3>節氣</h3><p class="say">「每到一個節氣，畫一張應景的插畫，加一句提醒」</p></figcaption>
+          </figure>
+          <figure class="case">
+            <img src="img/epd73-trip-small.webp" srcset="img/epd73-trip.png 2x" width="800" height="480" loading="lazy" alt="東京賞雪倒數 32 天，左側是雪夜的東京鐵塔，右側是準備清單（示意）">
+            <figcaption><h3>旅行倒數</h3><p class="say">「每天更新東京旅行的倒數，配一張東京鐵塔的雪夜插畫，列出還沒準備的東西」</p></figcaption>
           </figure>
         </div>
 <!--@ end -->
@@ -179,15 +228,21 @@
           </figure>
         </div>
 <!--@ end -->
-        <p class="credit"><!--@ epd42 -->畫面皆為示意，以三色 Floyd-Steinberg 抖動方式產生。赤富士、神奈川沖浪裏為葛飾北齋作品，地出照片來自 NASA，皆為公有領域。<!--@ end --><!--@ epd29 -->畫面皆為示意，以黑白 4×4 Bayer 抖動方式產生（韌體顯示圖片時會優先使用 Floyd-Steinberg，記憶體不足時退回 4×4 Bayer）。<!--@ end --></p>
+        <p class="credit"><!--@ epd42 -->畫面皆為示意，以三色 Floyd-Steinberg 抖動方式產生。普悠瑪號照片由 <a href="https://commons.wikimedia.org/wiki/File:TRA_TEMU2000_Tze-Chiang_Ltd-Exp_Puyuma_Yilan_Line_Sandiaoling_20160623-2.jpg">Cassiopeia sweet</a> 拍攝，地出照片來自 NASA，皆屬公有領域。<!--@ end --><!--@ epd73 -->畫面皆為示意，以六色 Floyd-Steinberg 抖動方式產生，實際顏色以面板為準。《麥田與絲柏》（梵谷）來自大都會藝術博物館，CC0。船底座星雲影像：NASA、ESA、CSA、STScI。<!--@ end --><!--@ epd29 -->畫面皆為示意，以黑白 4×4 Bayer 抖動方式產生（韌體顯示圖片時會優先使用 Floyd-Steinberg，記憶體不足時退回 4×4 Bayer）。<!--@ end --></p>
       </div>
     </section>
 
     <section class="band alt" id="hardware">
       <div class="wrap">
         <p class="sec-num">03 · 硬體</p>
+        <!--@ epd42 epd29 -->
         <h2 class="sec">硬體與接線</h2>
         <p class="sec-lede">以下是 v1 接線。電子紙模組的腳位名稱可能略有不同，對照功能接上即可。</p>
+<!--@ end -->
+<!--@ epd73 -->
+        <h2 class="sec">不用接線，接上 USB 就能用</h2>
+        <p class="sec-lede">PhotoPainter 是主板和電子紙裝在一起的成品，不用自己接線。</p>
+<!--@ end -->
 <!--@ epd42 -->
         <div class="hw-grid">
           <div>
@@ -219,6 +274,30 @@
                 <tr><td><span class="pin">GND</span></td><td><span class="pin">GND</span></td></tr>
               </tbody>
             </table>
+          </div>
+        </div>
+<!--@ end -->
+<!--@ epd73 -->
+        <div class="hw-grid">
+          <div>
+            <div class="part">
+              <h3><a href="https://docs.waveshare.net/ESP32-S3-PhotoPainter/">Waveshare ESP32-S3-PhotoPainter</a></h3>
+              <p>ESP32-S3-WROOM-1-N16R8，16 MB flash、8 MB PSRAM。</p>
+            </div>
+            <div class="part">
+              <h3>電子紙</h3>
+              <p>7.3 吋 800×480（127 PPI）。<br>E Ink Spectra 6：黑、白、黃、紅、藍、綠六色</p>
+            </div>
+          </div>
+          <div>
+            <div class="part">
+              <h3>USB-C 資料線與供電</h3>
+              <p>安裝要用能傳資料的線。平常請一直接著 USB 供電：這個韌體不會休眠，也不會顯示電量，不適合只靠電池使用。</p>
+            </div>
+            <div class="part">
+              <h3>沒有用到的功能</h3>
+              <p>麥克風、喇叭、SD 卡、時鐘晶片和溫濕度感測器都不會用到。</p>
+            </div>
           </div>
         </div>
 <!--@ end -->
@@ -264,7 +343,7 @@
         <p class="sec-num">04 · 安裝</p>
         <h2 class="sec">在瀏覽器裡完成安裝</h2>
         <p>備妥下面的東西，用 USB 接上板子，填入 SDK token，再按 <strong>連接並安裝</strong>。</p>
-        <p class="erase-tip">安裝時會問要不要「Erase device」（清除裝置）：<strong>更新時不要勾</strong>，才會保留配對、Wi-Fi 和 token。<a href="#faq-erase">什麼時候需要勾？</a></p>
+        <p class="erase-tip">安裝時會問要不要「Erase device」（清除裝置）：<!--@ epd73 --><strong>第一次從原廠韌體改裝時要勾</strong>，<!--@ end --><strong>更新時不要勾</strong>，才會保留配對、Wi-Fi 和 token。<a href="#faq-erase">什麼時候需要勾？</a></p>
       </div>
       <div class="prep" id="prep">
         <h3>安裝前準備</h3>
@@ -275,7 +354,7 @@
           <li><strong>手機</strong><span>裝好並登入 Muse app，打開藍牙，再到「設定 → 裝置」最下方的「開發人員模式」打開<a href="#setup">允許社群裝置</a>。</span></li>
           <li><strong>Wi-Fi</strong><span>2.4 GHz 網路的名稱和密碼。這塊板子不支援 5 GHz。</span></li>
         </ul>
-        <p>只是更新韌體的話，準備電腦和 USB 線就好。自己組裝的裝置，請先照<a href="#hardware">接線表</a>接好電子紙。</p>
+        <p>只是更新韌體的話，準備電腦和 USB 線就好。<!--@ epd42 epd29 -->自己組裝的裝置，請先照<a href="#hardware">接線表</a>接好電子紙。<!--@ end --></p>
       </div>
     </section>
 <!--@ end -->

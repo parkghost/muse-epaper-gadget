@@ -15,6 +15,21 @@
     "usb": ["303a:1001"]
   },
   {
+    "board": "waveshare-s3-photopainter",
+    "group": "Waveshare ESP32-S3-PhotoPainter",
+    "panel": "7.3\" 六色（E Ink Spectra 6）",
+    "panel_key": "photopainter-e6",
+    "name": "Waveshare ESP32-S3-PhotoPainter 7.3\" Spectra 6 e-paper (no home-network tunnel)",
+    "usb": ["303a:1001"]
+  },
+  {
+    "board": "waveshare-s3-photopainter-tunnel",
+    "sdk_board": "waveshare-s3-photopainter",
+    "fragment": "config/tunnel-on.cfg",
+    "name": "Waveshare ESP32-S3-PhotoPainter 7.3\" Spectra 6 e-paper (with home-network tunnel)",
+    "usb": ["303a:1001"]
+  },
+  {
     "board": "nologo-c3-super-mini-plus-gdew029t5d",
     "sdk_board": "c3-supermini-gdew029t5d",
     "group": "Nologo ESP32-C3 Super Mini Plus (v1 接線)",

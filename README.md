@@ -7,6 +7,7 @@
 | 主板 | 面板 | 安裝頁 |
 |---|---|---|
 | ESP32-S3-Zero | 4.2″ DEPG0420 黑白紅三色 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd42/?panel=depg0420-bwr) |
+| ESP32-S3-PhotoPainter | 7.3″ E Ink Spectra 6 六色 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd73/?panel=photopainter-e6) |
 | ESP32-C3 Super Mini Plus | 2.9″ WFT0290CZ10 黑白 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd29/?panel=wft0290cz10-bw) |
 | ESP32-C3 Super Mini Plus | 2.9″ WFT0290CZ10 4 階灰階 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd29/?panel=wft0290cz10-gray4) |
 | ESP32-C3 Super Mini Plus | 2.9″ E029A01 黑白 | [安裝](https://parkghost.github.io/muse-epaper-gadget/epd29/?panel=e029a01-bw) |
@@ -20,6 +21,7 @@
 | 主板 | 面板 | 解析度（橫向） | PPI | 色彩與抖動 | 刷新時間 | home-network tunnel |
 |---|---|---|---|---|---|---|
 | Waveshare ESP32-S3-Zero | DEPG0420（4.2″） | 400×300 | 119 | 黑、白、紅三色（Floyd-Steinberg） | 完整 ~13 秒／快速 ~5 秒 | 支援（可選） |
+| Waveshare ESP32-S3-PhotoPainter | E Ink Spectra 6（7.3″） | 800×480 | 127 | 黑、白、黃、紅、藍、綠六色（Floyd-Steinberg） | 完整 ~20 秒 | 支援（可選） |
 | Nologo ESP32-C3 Super Mini Plus | WFT0290CZ10（2.9″） | 296×128 | 111 | 黑、白雙色（Floyd-Steinberg，不足退回 4×4 Bayer） | 完整 ~5 秒／局部 ~2 秒 | 不支援 |
 | Nologo ESP32-C3 Super Mini Plus | WFT0290CZ10（2.9″） | 296×128 | 111 | 4 階灰階（Floyd-Steinberg，不足退回 4×4 Bayer） | 含快速清白／狀態局部 ~2 秒 | 不支援 |
 | Nologo ESP32-C3 Super Mini Plus | E029A01（2.9″） | 296×128 | 111 | 黑、白雙色（Floyd-Steinberg，不足退回 4×4 Bayer） | 依 LUT 設定 | 不支援 |
@@ -53,6 +55,27 @@
 | BUSY | GPIO7 |
 | VCC | 3V3 |
 | GND | GND |
+
+</details>
+
+### 7.3″ 六色
+
+[Waveshare ESP32-S3-PhotoPainter](https://docs.waveshare.net/ESP32-S3-PhotoPainter/) 是主板（ESP32-S3-WROOM-1-N16R8：16 MB flash、8 MB PSRAM）和 7.3 吋 800×480 E Ink Spectra 6 面板裝在一起的成品，不用接線。V1 和 V2.0 主板的腳位相同，用同一份韌體。
+
+請一直接著 USB 供電：韌體不會休眠，也不會讀取電量。麥克風、喇叭、SD 卡、RTC 和溫濕度感測器都不會用到。
+
+<details>
+<summary>內部腳位</summary>
+
+| 功能 | GPIO |
+|---|---|
+| 電子紙 SCK／MOSI | GPIO10／GPIO11 |
+| 電子紙 CS／DC | GPIO9／GPIO8 |
+| 電子紙 RST／BUSY | GPIO12／GPIO13 |
+| PMIC（AXP2101 或 TG28，0x34）SDA／SCL | GPIO47／GPIO48 |
+| BOOT | GPIO0 |
+
+電子紙的電源來自 PMIC 的 ALDO4，韌體開機時會設為 3.3 V 並開啟。
 
 </details>
 
@@ -105,8 +128,8 @@
 2. 用桌機的 Chrome 或 Edge 從上方表格打開你的裝置的安裝頁，以 USB 接上板子。找不到裝置時，按住 **BOOT** 再插上 USB。
 3. 填入 SDK token，確認頁面顯示的裝置與面板正確（支援 home-network tunnel 的板子會出現勾選框），按 **連接並安裝**。完成後網頁會寫入 token 並重開機。
 4. 在 Muse app 的「設定 → 裝置」頁面，打開最下方 **開發人員模式 → 允許社群裝置**（沒開的話找不到這台裝置）。社群裝置未經 Meta 驗證，可以取得你 agent 的完整使用權限。
-5. 板子保持接在電腦上，在網頁「連上 Muse」區塊按 **連接裝置**。
-6. 在 Muse app「設定 → 裝置」按右上角 **+** 新增裝置，選擇 `MuseGadget-Disp-XXXXXX`。電子紙顯示 `Confirm on the web page` 後，在網頁按 **確認配對**，再到 app 設定 Wi-Fi。
+5. 板子保持接在電腦上，在網頁「連上 Muse」區塊按 **連接裝置**（PhotoPainter 不用這一步）。
+6. 在 Muse app「設定 → 裝置」按右上角 **+** 新增裝置，選擇 `MuseGadget-Disp-XXXXXX`。電子紙顯示 `Confirm on the web page` 後，在網頁按 **確認配對**，再到 app 設定 Wi-Fi。PhotoPainter 改為在 60 秒內按一下背面的 **BOOT**，不用等電子紙刷新。
 7. 完成後就可以請 Muse 傳圖片到電子紙上。
 
 公開的燒錄檔不含任何 SDK token，token 只會經 USB 寫進你自己的裝置，並保存在 NVS 裡。
@@ -117,7 +140,7 @@
 每個 [release](https://github.com/parkghost/muse-epaper-gadget/releases) 都附有燒錄檔 zip。解壓後：
 
 ```sh
-# ESP32-S3-Zero + DEPG0420
+# ESP32-S3-Zero + DEPG0420、ESP32-S3-PhotoPainter
 python -m esptool --chip esp32s3 -b 460800 write-flash @flash_args
 
 # ESP32-C3 Super Mini Plus + WFT0290CZ10 / E029A01
@@ -130,12 +153,12 @@ python -m esptool --chip esp32c3 -b 460800 write-flash @flash_args
 
 ## 使用說明
 
-- **待機與刷新**：開機後顯示 agent 名稱、狀態動畫與連線狀態；狀態畫面會使用局刷／快刷（連續 10 次後補一次全刷清殘影），Muse 傳來的圖片則一律全刷，刷新時閃爍屬於正常現象。各面板解析度與刷新時間見上方「支援裝置」表格。
-- **確認配對**：BOOT 鍵裝進外殼後不易按到，韌體預設開啟 `CONFIG_HOMEHUB_PAIR_CONFIRM_USB`，改由安裝網頁經 USB 送出確認（拆殼按 BOOT 也可）。USB 確認只在等待確認時有效；平時建議拔掉 USB 線。
-- **更換 Wi-Fi／重置**：接上 USB 到安裝網頁的「維護」區塊按 **重置配對／Wi-Fi**（或對序列埠送 `>setup.reset`）。會清除配對與 Wi-Fi 設定，並**保留 SDK token**；重開機後回到藍牙廣播即可重新配對。
-- **家庭網路通道（home-network tunnel）**：預設關閉（Muse 只能傳畫面，碰不到你家的區網）。支援的板子（S3-Zero）在安裝網頁可勾選開啟，讓 Muse 透過這台裝置存取區網與網際網路；建議放在訪客網路或隔離的 VLAN。
-- **更新**：4 MB flash 只放得下一個 app，不支援無線更新。回到安裝網頁重新安裝即可，配對、Wi-Fi 設定和 token 都會保留（不要勾選「Erase device」）。
-- **清除裝置（Erase device）**：安裝時會詢問，預設不勾，更新時也不需要。只有這些情況才勾：板子之前裝過別的韌體、重新安裝後仍不正常，或要把裝置送人（重置配對會保留 SDK token，清除才會刪掉）。清除後，配對、Wi-Fi 設定和 token 都會刪除，需要重新送出 token 並配對。
+- **待機與刷新**：開機後顯示 agent 名稱、狀態動畫與連線狀態；狀態畫面會使用局刷／快刷（連續 10 次後補一次全刷清殘影；7.3″ 六色面板只有全刷），Muse 傳來的圖片則一律全刷，刷新時閃爍屬於正常現象。各面板解析度與刷新時間見上方「支援裝置」表格。
+- **確認配對**：PhotoPainter 直接按背面的 BOOT。其他板子的 BOOT 鍵裝進外殼後不易按到，韌體預設開啟 `CONFIG_HOMEHUB_PAIR_CONFIRM_USB`，改由安裝網頁經 USB 送出確認（拆殼按 BOOT 也可）。USB 確認只在等待確認時有效；平時建議拔掉 USB 線。
+- **更換 Wi-Fi／重置**：接上 USB 到安裝網頁的「維護」區塊按 **重置配對／Wi-Fi**（或對序列埠送 `>setup.reset`）；PhotoPainter 則按住 BOOT 5 秒。會清除配對與 Wi-Fi 設定，並**保留 SDK token**；重開機後回到藍牙廣播即可重新配對。
+- **家庭網路通道（home-network tunnel）**：預設關閉（Muse 只能傳畫面，碰不到你家的區網）。支援的板子（S3-Zero、PhotoPainter）在安裝網頁可勾選開啟，讓 Muse 透過這台裝置存取區網與網際網路；建議放在訪客網路或隔離的 VLAN。
+- **更新**：不支援無線更新（4 MB flash 的板子只放得下一個 app，PhotoPainter 的韌體則沒有開啟這項功能）。回到安裝網頁重新安裝即可，配對、Wi-Fi 設定和 token 都會保留（不要勾選「Erase device」）。
+- **清除裝置（Erase device）**：安裝時會詢問，預設不勾，更新時也不需要。只有這些情況才勾：板子之前裝過別的韌體（包含 PhotoPainter 的原廠韌體）、重新安裝後仍不正常，或要把裝置送人（重置配對會保留 SDK token，清除才會刪掉）。清除後，配對、Wi-Fi 設定和 token 都會刪除，需要重新送出 token 並配對。
 
 ## 開發
 
