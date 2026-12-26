@@ -200,7 +200,7 @@ python3 -m http.server -d site 8000   # http://localhost:8000/ 也能用 USB 安
 
 - **退回舊版**：把舊的 release 標為 Latest，再重新部署網頁：`gh release edit 1.0.0 --latest && gh workflow run page.yml`。
 
-在 `boards.json` 和 `pages.json` 新增面板後，要等含有該面板韌體的 release 發佈，網頁才能部署；在那之前 `page.yml` 會失敗，線上的網頁維持不變。
+在 `boards.json` 和 `pages.json` 新增面板後，要等含有該面板韌體的 release 發佈，網頁才能部署；在那之前推送到 `main` 只會略過部署並留下提示（不算失敗），線上的網頁維持不變；release 發佈後會自動部署。
 
 ## 授權
 

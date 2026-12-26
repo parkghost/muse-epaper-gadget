@@ -1,6 +1,9 @@
 # Deploys the install pages with the firmware of the latest release. Builds no
 # firmware. To go back to an older one, mark its release as the latest and run
 # this workflow.
+#
+# A push that adds a board comes before the release with its firmware: it
+# deploys nothing, and publishing that release deploys the pages.
 name: Page
 
 on:
@@ -41,6 +44,8 @@ jobs:
     if: github.event_name != 'release'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      ready: ${{ steps.boards.outputs.ready }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,15 +55,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: tools/build.sh --fetch
-      - run: tools/build.sh --assemble
-      - uses: actions/upload-pages-artifact@v5
+      # Only a push or a pull request may wait for a release. A run started
+      # by one, or by hand, goes on, and --assemble fails if a board is missing.
+      - name: Check that the release has every board
+        id: boards
+        run: |
+          missing="$(tools/build.sh --missing | paste -sd ' ')"
+          if [ -n "$missing" ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+            echo "::notice title=Pages not deployed::The latest release has no firmware for: $missing. Publishing a release that has it deploys the pages."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.boards.outputs.ready == 'true'
+        run: tools/build.sh --assemble
+      - if: steps.boards.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
   deploy:
     name: Deploy the pages
     needs: assemble
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.assemble.outputs.ready == 'true'
     runs-on: ubuntu-latest
     concurrency:
       group: pages

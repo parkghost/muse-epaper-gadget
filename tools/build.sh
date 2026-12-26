@@ -9,6 +9,7 @@
 #   tools/build.sh --board BOARD [VERSION] Build one board into dist/
 #   tools/build.sh --pack [VERSION]        Pack the boards in dist/ into dist/installer.zip
 #   tools/build.sh --fetch [TAG]           Unpack a release's installer.zip (default: the latest) into dist/
+#   tools/build.sh --missing               List the boards the pages need and dist/installer/ lacks
 #   tools/build.sh --assemble              Assemble site/ from dist/installer/
 #
 # dist/installer/ holds everything of a release the install pages need: each
@@ -56,6 +57,9 @@ case "${1:-}" in
     --fetch)
         MODE="fetch"
         TAG="${2:-}"
+        ;;
+    --missing)
+        MODE="missing"
         ;;
     --assemble)
         MODE="assemble"
@@ -176,6 +180,14 @@ assemble_page() {
     printf '{"commit": "%s"}\n' "$(release_field sdk_commit)" > "$dir/build.json"
 }
 
+# A board added since the release in dist/installer/ was built.
+missing_boards() {
+    python3 -c 'import json, os, sys
+for page in json.load(open(sys.argv[1])):
+    for board in page["boards"]:
+        if not os.path.isdir(os.path.join(sys.argv[2], board)): print(board)' "$ROOT/pages.json" "$INSTALLER/firmware"
+}
+
 assemble_site() {
     RELEASE="$(release_field version)"
     # In the scripts' URLs: changes with the page's commit and the release.
@@ -209,6 +221,7 @@ case "$MODE" in
     all) rm -rf "$INSTALLER"; build_boards; pack; assemble_site ;;
     board) build_boards ;;
     pack) pack ;;
+    missing) missing_boards ;;
     fetch) fetch ;;
     assemble) assemble_site ;;
 esac
